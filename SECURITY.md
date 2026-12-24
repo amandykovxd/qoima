@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Report vulnerabilities through
-[GitHub private vulnerability reporting](https://github.com/amandykovxd/qoima/security/advisories/new).
+[GitHub private vulnerability reporting](https://github.com/qoima-wallet/qoima/security/advisories/new).
 Please do not open a public issue first. A useful report names the commit,
 the affected file or function, and an input that shows the problem.
 
