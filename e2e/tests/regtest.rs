@@ -3,6 +3,8 @@
 //! Bitcoin Core watches our account through the exported descriptors,
 //! builds a PSBT with `walletcreatefundedpsbt`, qoima reviews and signs it,
 //! and Core finalizes, accepts, broadcasts and mines the transaction.
+//! A second run does the same through the simulator: the PSBT goes in as
+//! animated UR frames (with one frame lost) and comes back as UR frames.
 //!
 //! Regtest only: the node is local, the coins are mined in the test and
 //! worthless. The `bitcoind` binary comes from `BITCOIND_EXE` or is
@@ -188,4 +190,87 @@ fn foreign_change_from_core_is_external() {
     assert_eq!(r.outputs[pos].destination, Destination::Address(foreign.to_string()));
     assert_eq!(r.warnings, vec![Warning::FalseOwnershipClaim { output: pos }]);
     eprintln!("QOIMA-E2E|foreign_change|shown_external=1|warning=FalseOwnershipClaim");
+}
+
+/// The simulator, as a user would drive it: restore the seed, export the
+/// account as `ur:crypto-account`, read the PSBT as `ur:crypto-psbt`
+/// frames, show the review, sign after "y", and print the signed PSBT as
+/// frames again.
+#[test]
+fn simulator_signs_ur_frames() {
+    let node = start();
+    let acct = account();
+    let w = acct.watch_only();
+    let (miner, watch) = setup(&node, &acct);
+
+    let dir = std::path::PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join("qoima-e2e-sim");
+    let _ = std::fs::remove_dir_all(&dir);
+    let sim = |args: &[&str], input: &str| -> String {
+        let mut full = vec!["--dir".to_string(), dir.display().to_string(), "--no-qr".to_string()];
+        full.extend(args.iter().map(|s| s.to_string()));
+        let mut inp = input.as_bytes();
+        let mut out = Vec::new();
+        let r = qoima_sim::run(&full, &mut qoima_sim::Io::new(&mut inp, &mut out, false));
+        let out = String::from_utf8(out).unwrap();
+        r.unwrap_or_else(|e| panic!("qoima-sim {args:?}: {e}\n{out}"));
+        out
+    };
+    let words = Mnemonic::from_entropy(&[0x42; 16]).unwrap().phrase();
+    let pin = "739146";
+    sim(&["init", "--restore", "--kdf", "test"], &format!("{}\n{pin}\n{pin}\n", words.as_str()));
+
+    // The exported account is the one Core is watching.
+    let out = sim(&["export-account"], &format!("{pin}\n"));
+    let line = out.lines().find(|l| l.starts_with("ur:crypto-account/")).expect("account UR");
+    let (_, cbor) = qoima_transport::ur::decode(line).unwrap();
+    let exported = qoima_transport::registry::Account::from_cbor(&cbor).unwrap();
+    assert_eq!(&exported.outputs[0].key.to_xpub().unwrap(), w.xpub());
+    assert_eq!(exported.master_fingerprint, u32::from_be_bytes(w.master_fingerprint().0));
+
+    let dest = call(&miner, "getnewaddress", &[json!(""), json!("bech32")]);
+    let dest = dest.as_str().unwrap();
+    let funded = call(
+        &watch,
+        "walletcreatefundedpsbt",
+        &[json!([]), pay(dest, 0.7), json!(0), json!({"fee_rate": 3, "change_type": "bech32"}), json!(true)],
+    );
+    let psbt = Psbt::from_base64(funded["psbt"].as_str().unwrap()).unwrap();
+    let cbor = qoima_transport::registry::psbt_to_cbor(&psbt.serialize());
+    let mut enc = qoima_transport::ur::Encoder::new("crypto-psbt", &cbor, 60);
+    let n = enc.seq_len();
+    assert!(n > 3, "PSBT should need several frames, got {n}");
+    // Lose frame 2; the mixed frames after the first n make up for it.
+    let frames: Vec<String> = (0..n + 8)
+        .map(|_| enc.next_part().to_uppercase())
+        .enumerate()
+        .filter(|(i, _)| *i != 1)
+        .map(|(_, f)| f)
+        .collect();
+    let file = dir.join("unsigned.txt");
+    std::fs::write(&file, frames.join("\n")).unwrap();
+
+    let out = sim(&["sign", "--file", file.to_str().unwrap()], &format!("{pin}\ny\n"));
+    assert!(out.contains("Sign transaction?") && out.contains(dest), "{out}");
+    assert!(out.contains("change, ours"), "{out}");
+    let mut dec = qoima_transport::ur::Decoder::new();
+    for l in out.lines().filter(|l| l.starts_with("ur:crypto-psbt/")) {
+        dec.receive(l).unwrap();
+    }
+    let (t, payload) = dec.result().expect("signed PSBT frames complete").unwrap();
+    let signed = qoima_transport::registry::psbt_from_ur(t, payload).unwrap();
+    let b64 = out.lines().find_map(|l| l.strip_prefix("base64: ")).unwrap();
+    assert_eq!(qoima_core::base64::decode(b64).unwrap(), signed);
+
+    let fin = call(&node.client, "finalizepsbt", &[json!(qoima_core::base64::encode(&signed))]);
+    assert_eq!(fin["complete"], true, "{fin}");
+    let txid = call(&node.client, "sendrawtransaction", &[fin["hex"].clone()]);
+    let mine_to = call(&miner, "getnewaddress", &[]);
+    call(&node.client, "generatetoaddress", &[json!(1), mine_to]);
+    assert_eq!(call(&watch, "gettransaction", std::slice::from_ref(&txid))["confirmations"], 1);
+    assert_eq!(sats(&call(&watch, "getbalance", &[])), 150_000_000 - 70_000_000 - sats(&funded["fee"]));
+    eprintln!(
+        "QOIMA-E2E|simulator|frames_in={}|frames_lost=1|txid={}|balance_ok=1",
+        frames.len(),
+        txid.as_str().unwrap()
+    );
 }

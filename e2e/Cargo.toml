@@ -4,7 +4,7 @@ version = "0.0.0"
 publish = false
 edition = "2024"
 license = "MIT OR Apache-2.0"
-description = "End-to-end tests of qoima-core against Bitcoin Core on regtest"
+description = "End-to-end tests of qoima-core and the simulator against Bitcoin Core on regtest"
 
 # A workspace of its own, like fuzz/: the download feature fetches Bitcoin
 # Core at build time, and only the e2e CI job should pay for that.
@@ -13,6 +13,8 @@ members = ["."]
 
 [dev-dependencies]
 qoima-core = { path = "../crates/qoima-core" }
+qoima-sim = { path = "../crates/qoima-sim" }
+qoima-transport = { path = "../crates/qoima-transport" }
 # Downloads bitcoind 30.2 and checks it against the SHA256SUMS bundled in
 # the crate. BITCOIND_EXE overrides the binary.
 corepc-node = { version = "0.12", features = ["download", "30_2"] }

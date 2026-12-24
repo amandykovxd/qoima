@@ -1,0 +1,19 @@
+[package]
+name = "qoima-sim"
+description = "Desktop simulator of the qoima device: the same flows, a terminal for a screen"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+# Only qoima crates. Randomness comes from /dev/urandom through our
+# HMAC_DRBG; arguments are parsed by hand.
+qoima-crypto = { path = "../qoima-crypto", version = "0.1.0", features = ["alloc"] }
+qoima-core = { path = "../qoima-core", version = "0.1.0" }
+qoima-storage = { path = "../qoima-storage", version = "0.1.0" }
+qoima-transport = { path = "../qoima-transport", version = "0.1.0" }
+
+[lints]
+workspace = true

@@ -409,6 +409,33 @@ dependencies = [
  "corepc-client",
  "corepc-node",
  "qoima-core",
+ "qoima-sim",
+ "qoima-transport",
+]
+
+[[package]]
+name = "qoima-sim"
+version = "0.1.0"
+dependencies = [
+ "qoima-core",
+ "qoima-crypto",
+ "qoima-storage",
+ "qoima-transport",
+]
+
+[[package]]
+name = "qoima-storage"
+version = "0.1.0"
+dependencies = [
+ "qoima-crypto",
+]
+
+[[package]]
+name = "qoima-transport"
+version = "0.1.0"
+dependencies = [
+ "qoima-core",
+ "qoima-crypto",
 ]
 
 [[package]]
