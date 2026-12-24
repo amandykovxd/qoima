@@ -117,3 +117,10 @@ path = "fuzz_targets/cbor_decode.rs"
 test = false
 doc = false
 bench = false
+
+[[bin]]
+name = "fountain_decode"
+path = "fuzz_targets/fountain_decode.rs"
+test = false
+doc = false
+bench = false

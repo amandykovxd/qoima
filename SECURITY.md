@@ -34,3 +34,10 @@ qoima has not been audited. An independent security audit is planned before
   normalization has no effect.
 - Zeroization covers the buffers the code owns. Copies the compiler makes in
   registers or on the stack are not erased.
+- The PIN failure counter lives in the same storage as the data. Someone who
+  can rewrite that storage can put an old counter back and keep guessing,
+  each guess still running Argon2id on the device. Secure boot and a counter
+  in OTP are not done yet.
+- The simulator keeps its device secret in a file next to the encrypted data,
+  so a copy of that directory allows an offline PIN search slowed only by
+  Argon2id. The simulator is for trying the flows, not for storing secrets.
