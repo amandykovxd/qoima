@@ -77,6 +77,7 @@ jobs:
       - run: cargo build -p qoima-crypto --target thumbv8m.main-none-eabihf --locked
       - run: cargo build -p qoima-crypto --target thumbv8m.main-none-eabihf --features alloc --locked
       - run: cargo build -p qoima-core --target thumbv8m.main-none-eabihf --locked
+      - run: cargo build -p qoima-storage --target thumbv8m.main-none-eabihf --locked
 
   dependencies:
     runs-on: ubuntu-24.04
@@ -96,6 +97,12 @@ jobs:
           echo "$tree"
           test "$(printf '%s\n' "$tree" | grep -cv '^qoima-c\(ore\|rypto\) ')" -eq 0
           test "$(printf '%s\n' "$tree" | wc -l)" -eq 2
+      - name: qoima-storage depends on qoima-crypto only
+        run: |
+          tree=$(cargo tree -e normal -p qoima-storage --all-features --prefix none --locked)
+          echo "$tree"
+          test "$(printf '%s\n' "$tree" | grep -cv '^qoima-\(storage\|crypto\) ')" -eq 0
+          test "$(printf '%s\n' "$tree" | wc -l)" -eq 2
 
   msrv:
     runs-on: ubuntu-24.04
@@ -104,7 +111,7 @@ jobs:
         with:
           persist-credentials: false
       - run: rustup toolchain install 1.88 --profile minimal && rustup default 1.88
-      - run: cargo build -p qoima-crypto -p qoima-core --all-features --locked
+      - run: cargo build -p qoima-crypto -p qoima-core -p qoima-storage --all-features --locked
 
   fuzz-build:
     runs-on: ubuntu-24.04

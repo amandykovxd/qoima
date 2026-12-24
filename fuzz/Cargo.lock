@@ -420,9 +420,17 @@ dependencies = [
  "libfuzzer-sys",
  "qoima-core",
  "qoima-crypto",
+ "qoima-storage",
  "ripemd",
  "secp256k1 0.33.1",
  "sha2",
+]
+
+[[package]]
+name = "qoima-storage"
+version = "0.1.0"
+dependencies = [
+ "qoima-crypto",
 ]
 
 [[package]]
