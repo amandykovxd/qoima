@@ -16,6 +16,7 @@
 //!   signing itself, which needs an explicit approval.
 //! * [`screen`]: what the device shows, as data, so the simulator and
 //!   the firmware display the same thing.
+//! * [`selftest`]: known-answer tests the firmware runs at boot.
 //!
 //! The crate is `no_std` with `alloc`, so the same code runs in the
 //! desktop simulator and in the RP2350 firmware.
@@ -42,6 +43,7 @@ pub mod review;
 pub mod screen;
 pub mod script;
 pub mod secret;
+pub mod selftest;
 pub mod sighash;
 pub mod tx;
 pub mod wordlist;

@@ -1,0 +1,35 @@
+[package]
+name = "qoima-firmware"
+description = "qoima firmware for the RP2350 (skeleton: boots and runs the self-tests)"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/qoima-wallet/qoima"
+publish = false
+
+# A workspace of its own: it builds only for thumbv8m.main-none-eabihf.
+[workspace]
+members = ["."]
+
+[dependencies]
+qoima-crypto = { path = "../crates/qoima-crypto", features = ["alloc"] }
+qoima-core = { path = "../crates/qoima-core" }
+qoima-storage = { path = "../crates/qoima-storage" }
+qoima-transport = { path = "../crates/qoima-transport" }
+
+embassy-rp = { version = "0.10.0", features = ["rp235xa", "critical-section-impl"] }
+cortex-m = "0.7.7"
+cortex-m-rt = "0.7.5"
+embedded-alloc = "0.7.0"
+panic-halt = "1.0.0"
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+debug = 2
+overflow-checks = true
+
+[profile.dev]
+opt-level = "s"
