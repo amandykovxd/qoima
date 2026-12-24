@@ -1,0 +1,32 @@
+[package]
+name = "qoima-crypto"
+description = "Cryptographic primitives for the qoima wallet, written from the specifications with no dependencies"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+default = []
+# Allocating helpers (Argon2 memory, AEAD into Vec). The core API never allocates.
+alloc = []
+
+[dependencies]
+# Intentionally empty. CI checks that `cargo tree -e normal` stays empty.
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+argon2 = "0.6.0"
+blake2 = "0.11.0"
+chacha20poly1305 = "0.11.0"
+hex = "0.4.3"
+hmac = "0.13.0"
+pbkdf2 = "0.13.0"
+proptest = "1.11.0"
+ripemd = "0.2.0"
+secp256k1 = { version = "0.33.1", features = ["rand"] }
+serde_json = "1.0.157"
+sha2 = "0.11.0"

@@ -1,0 +1,34 @@
+[workspace]
+resolver = "3"
+members = ["crates/qoima-crypto"]
+default-members = ["crates/qoima-crypto"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/amandykovxd/qoima"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "deny"
+
+# Tests run optimized but keep overflow checks and debug assertions on,
+# so an arithmetic slip in the field or scalar code panics instead of
+# wrapping silently.
+[profile.test]
+opt-level = 2
+overflow-checks = true
+debug-assertions = true
+
+[profile.dev]
+opt-level = 1
+
+[profile.release]
+overflow-checks = true
+# Keep cargo from calling rust-objcopy to strip debug info on macOS.
+strip = "none"
