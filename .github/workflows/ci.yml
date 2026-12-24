@@ -115,3 +115,33 @@ jobs:
       - run: rustup toolchain install "$RUST_VERSION" --profile minimal && rustup default "$RUST_VERSION"
       - name: Fuzz targets compile
         run: cargo build --manifest-path fuzz/Cargo.toml --bins --locked
+
+  deny:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+        with:
+          command: check advisories bans licenses sources
+
+  e2e-regtest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install "$RUST_VERSION" --profile minimal -c rustfmt,clippy && rustup default "$RUST_VERSION"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            e2e/target
+          key: e2e-${{ runner.os }}-${{ hashFiles('e2e/Cargo.lock') }}
+      - run: cargo fmt --manifest-path e2e/Cargo.toml --check
+      - run: cargo clippy --manifest-path e2e/Cargo.toml --all-targets --locked -- -D warnings
+      - name: Bitcoin Core 30.2 on regtest
+        run: cargo test --manifest-path e2e/Cargo.toml --locked -- --nocapture
