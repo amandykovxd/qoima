@@ -1,0 +1,65 @@
+[package]
+name = "qoima-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[package.metadata]
+cargo-fuzz = true
+
+# Differential fuzz targets: our code against libsecp256k1 and RustCrypto.
+# Those crates are dependencies of this fuzz crate only.
+[dependencies]
+libfuzzer-sys = "0.4"
+qoima-crypto = { path = "../crates/qoima-crypto", features = ["alloc"] }
+sha2 = "0.11"
+ripemd = "0.2"
+blake2 = "0.11"
+hmac = "0.13"
+chacha20poly1305 = "0.11"
+argon2 = "0.6"
+secp256k1 = "0.33"
+
+[workspace]
+members = ["."]
+
+[profile.release]
+debug = 1
+overflow-checks = true
+debug-assertions = true
+
+[[bin]]
+name = "diff_hashes"
+path = "fuzz_targets/diff_hashes.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "diff_aead"
+path = "fuzz_targets/diff_aead.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "diff_ecdsa"
+path = "fuzz_targets/diff_ecdsa.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "diff_pubkey"
+path = "fuzz_targets/diff_pubkey.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "diff_argon2"
+path = "fuzz_targets/diff_argon2.rs"
+test = false
+doc = false
+bench = false

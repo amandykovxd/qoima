@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/qoima-crypto"]
+members = ["crates/qoima-crypto", "tools/ct-check"]
 default-members = ["crates/qoima-crypto"]
 
 [workspace.package]

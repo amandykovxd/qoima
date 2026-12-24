@@ -1,0 +1,14 @@
+[package]
+name = "ct-check"
+description = "Statistical timing checks (dudect) for qoima-crypto. A developer tool, not run in CI."
+version = "0.0.0"
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+qoima-crypto = { path = "../../crates/qoima-crypto" }
+dudect-bencher = "0.7"
+
+[lints]
+workspace = true
