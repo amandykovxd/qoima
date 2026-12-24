@@ -25,5 +25,9 @@ qoima has not been audited. An independent security audit is planned before
 - In that check, AEAD open with a forged tag crossed |t| = 5 in both
   sessions, while a control with identical inputs reached 4. This is not
   settled yet; see the cryptography report.
+- The signer handles single-key native SegWit (P2WPKH, BIP-84) inputs only.
+  A PSBT with any other input is refused, not partly signed.
+- BIP-39 passphrases are limited to printable ASCII, where Unicode
+  normalization has no effect.
 - Zeroization covers the buffers the code owns. Copies the compiler makes in
   registers or on the stack are not erased.

@@ -1,0 +1,303 @@
+{
+ "date": "2026-12-24",
+ "commit": "674f81b152f5",
+ "on_main": false,
+ "core_source_commit": "fcb70d248e12",
+ "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+ "host": "aarch64-apple-darwin",
+ "cpu": "Apple M4",
+ "suites": [
+  {
+   "suite": "src/lib.rs",
+   "passed": 15,
+   "failed": 0,
+   "ignored": 0,
+   "seconds": 0.0
+  },
+  {
+   "suite": "tests/address_vectors.rs",
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "seconds": 0.0
+  },
+  {
+   "suite": "tests/differential_addresses.rs",
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "seconds": 0.17
+  },
+  {
+   "suite": "tests/differential_keys.rs",
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "seconds": 10.05
+  },
+  {
+   "suite": "tests/differential_transactions.rs",
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "seconds": 2.97
+  },
+  {
+   "suite": "tests/encoding_vectors.rs",
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "seconds": 0.04
+  },
+  {
+   "suite": "tests/review.rs",
+   "passed": 11,
+   "failed": 0,
+   "ignored": 0,
+   "seconds": 0.02
+  },
+  {
+   "suite": "tests/transaction_vectors.rs",
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "seconds": 0.0
+  }
+ ],
+ "tallies": [
+  {
+   "area": "Descriptor checksum",
+   "source": "BIP-380 test vectors",
+   "passed": 8
+  },
+  {
+   "area": "SegWit addresses",
+   "source": "BIP-173 test vectors (addresses)",
+   "passed": 16
+  },
+  {
+   "area": "SegWit addresses",
+   "source": "BIP-350 test vectors (addresses)",
+   "passed": 23
+  },
+  {
+   "area": "BIP-84",
+   "source": "BIP-84 test vectors (keys, WIF, addresses)",
+   "passed": 10
+  },
+  {
+   "area": "Bech32",
+   "source": "BIP-173 test vectors (strings)",
+   "passed": 18
+  },
+  {
+   "area": "Bech32m",
+   "source": "BIP-350 test vectors (strings)",
+   "passed": 21
+  },
+  {
+   "area": "BIP-32",
+   "source": "BIP-32 test vector 5 (invalid keys)",
+   "passed": 16
+  },
+  {
+   "area": "BIP-39 wordlist",
+   "source": "bips/bip-0039/english.txt, byte for byte",
+   "passed": 2048
+  },
+  {
+   "area": "BIP-32",
+   "source": "BIP-32 test vectors 1-4",
+   "passed": 17
+  },
+  {
+   "area": "BIP-39",
+   "source": "trezor/python-mnemonic vectors.json (passphrase TREZOR)",
+   "passed": 24
+  },
+  {
+   "area": "PSBT review",
+   "source": "mixed_networks_are_refused",
+   "passed": 4
+  },
+  {
+   "area": "PSBT review",
+   "source": "refusals",
+   "passed": 17
+  },
+  {
+   "area": "BIP-143 sighash",
+   "source": "BIP-143 examples (6 hash types)",
+   "passed": 13
+  },
+  {
+   "area": "ECDSA over BIP-143 sighash",
+   "source": "BIP-143 native P2WPKH signature",
+   "passed": 1
+  },
+  {
+   "area": "PSBT parse",
+   "source": "BIP-174 test vectors (valid and invalid)",
+   "passed": 34
+  }
+ ],
+ "review_tests": [
+  "shows_payment_change_and_fee",
+  "signatures_verify_independently",
+  "signing_is_deterministic",
+  "foreign_change_is_shown_as_external",
+  "change_without_origin_is_external",
+  "payment_to_own_receive_address",
+  "warnings",
+  "refusals",
+  "mixed_networks_are_refused",
+  "only_the_reviewed_account_can_sign",
+  "debug_output_has_no_secrets"
+ ],
+ "diff_scale": 40,
+ "diff_seconds": 13.190000000000001,
+ "properties": [
+  {
+   "name": "address_from_script_matches",
+   "cases": 20480,
+   "oracle": "rust-bitcoin"
+  },
+  {
+   "name": "address_parse_agrees",
+   "cases": 20480,
+   "oracle": "rust-bitcoin"
+  },
+  {
+   "name": "descriptor_checksum_matches",
+   "cases": 20480,
+   "oracle": "miniscript"
+  },
+  {
+   "name": "base58_matches",
+   "cases": 20480,
+   "oracle": "rust-bitcoin"
+  },
+  {
+   "name": "base58_decode_agrees",
+   "cases": 20480,
+   "oracle": "rust-bitcoin"
+  },
+  {
+   "name": "bip39_matches",
+   "cases": 1280,
+   "oracle": "bip39"
+  },
+  {
+   "name": "bip39_parse_agrees",
+   "cases": 10240,
+   "oracle": "bip39"
+  },
+  {
+   "name": "bip32_matches",
+   "cases": 10240,
+   "oracle": "rust-bitcoin"
+  },
+  {
+   "name": "xpub_decode_agrees",
+   "cases": 10240,
+   "oracle": "rust-bitcoin"
+  },
+  {
+   "name": "transaction_encoding_matches",
+   "cases": 20480,
+   "oracle": "rust-bitcoin"
+  },
+  {
+   "name": "transaction_decoding_agrees",
+   "cases": 20480,
+   "oracle": "rust-bitcoin"
+  },
+  {
+   "name": "segwit_v0_sighash_matches",
+   "cases": 20480,
+   "oracle": "rust-bitcoin"
+  },
+  {
+   "name": "psbt_round_trip_matches",
+   "cases": 10240,
+   "oracle": "rust-bitcoin"
+  },
+  {
+   "name": "psbt_parse_agrees",
+   "cases": 10240,
+   "oracle": "rust-bitcoin"
+  }
+ ],
+ "oracles": {
+  "bip39": "2.2.2",
+  "bitcoin": "0.32.103",
+  "miniscript": "12.3.8",
+  "proptest": "1.12.0",
+  "secp256k1": "0.29.100"
+ },
+ "runtime_dependencies": [
+  "qoima-crypto v0.1.0"
+ ],
+ "e2e": {
+  "node": "Bitcoin Core 30.2.0",
+  "corepc_node": "0.12.0",
+  "tests": [
+   "core_builds_qoima_signs_core_broadcasts",
+   "foreign_change_from_core_is_external"
+  ],
+  "passed": 2,
+  "failed": 0,
+  "seconds": 19.93,
+  "signed": {
+   "inputs": "2",
+   "outputs": "2",
+   "fee": "1105",
+   "vsize_estimate": "221",
+   "vsize": "221",
+   "fee_rate_shown": "5000"
+  },
+  "txid": "d32cb9f1e4092b05df1edeb78dcf3ee14f2d5e5cacd1d81505e512b9c3fe5e9a"
+ },
+ "fuzz": [
+  {
+   "target": "address_parse",
+   "runs": 1807394,
+   "seconds": 301,
+   "coverage": 909,
+   "features": 2168,
+   "corpus": 252,
+   "crashes": 0,
+   "seed_files": 298
+  },
+  {
+   "target": "psbt_parse",
+   "runs": 3130265,
+   "seconds": 301,
+   "coverage": 3615,
+   "features": 10262,
+   "corpus": 874,
+   "crashes": 0,
+   "seed_files": 967
+  },
+  {
+   "target": "psbt_review",
+   "runs": 4951267,
+   "seconds": 301,
+   "coverage": 2099,
+   "features": 5592,
+   "corpus": 447,
+   "crashes": 0,
+   "seed_files": 548
+  },
+  {
+   "target": "tx_decode",
+   "runs": 9585958,
+   "seconds": 301,
+   "coverage": 983,
+   "features": 3160,
+   "corpus": 356,
+   "crashes": 0,
+   "seed_files": 300
+  }
+ ]
+}
