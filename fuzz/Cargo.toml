@@ -8,8 +8,8 @@ license = "MIT OR Apache-2.0"
 [package.metadata]
 cargo-fuzz = true
 
-# Differential fuzz targets: our code against libsecp256k1 and RustCrypto.
-# Those crates are dependencies of this fuzz crate only.
+# Differential fuzz targets: our code against libsecp256k1, RustCrypto and
+# rust-bitcoin. Those crates are dependencies of this fuzz crate only.
 [dependencies]
 libfuzzer-sys = "0.4"
 qoima-crypto = { path = "../crates/qoima-crypto", features = ["alloc"] }
@@ -20,6 +20,8 @@ hmac = "0.13"
 chacha20poly1305 = "0.11"
 argon2 = "0.6"
 secp256k1 = "0.33"
+qoima-core = { path = "../crates/qoima-core" }
+bitcoin = "0.32"
 
 [workspace]
 members = ["."]
@@ -60,6 +62,34 @@ bench = false
 [[bin]]
 name = "diff_argon2"
 path = "fuzz_targets/diff_argon2.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "psbt_parse"
+path = "fuzz_targets/psbt_parse.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "psbt_review"
+path = "fuzz_targets/psbt_review.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "tx_decode"
+path = "fuzz_targets/tx_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "address_parse"
+path = "fuzz_targets/address_parse.rs"
 test = false
 doc = false
 bench = false
