@@ -9,7 +9,11 @@
 //!   their output descriptors (BIP-380, BIP-381, BIP-389, BIP-404).
 //! * [`base58`], [`bech32`], [`address`], [`script`]: encodings and
 //!   addresses (BIP-173, BIP-350).
-//! * [`network`]: mainnet and the test networks.
+//! * [`tx`], [`sighash`]: transactions (BIP-144) and the SegWit v0
+//!   signature hash (BIP-143).
+//! * [`psbt`]: partially signed transactions, version 0 (BIP-174).
+//! * [`review`]: the model the device screen shows before signing, and
+//!   signing itself, which needs an explicit approval.
 //!
 //! The crate is `no_std` with `alloc`, so the same code runs in the
 //! desktop simulator and in the RP2350 firmware.
@@ -21,15 +25,22 @@ extern crate alloc;
 
 pub mod account;
 pub mod address;
+pub mod amount;
 pub mod base58;
+pub mod base64;
 pub mod bech32;
 pub mod bip32;
 pub mod bip39;
 pub mod descriptor;
+pub mod encode;
 pub mod hex;
 pub mod network;
+pub mod psbt;
+pub mod review;
 pub mod script;
 pub mod secret;
+pub mod sighash;
+pub mod tx;
 pub mod wordlist;
 
 pub use network::Network;
