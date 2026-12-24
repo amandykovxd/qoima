@@ -1,0 +1,422 @@
+{
+ "date": "2026-12-24",
+ "commit": "00d102b13a51",
+ "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+ "host": "aarch64-apple-darwin",
+ "cpu": "Apple M4",
+ "suites": [
+  {
+   "suite": "src/lib.rs",
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "seconds": 0.0,
+   "crate": "qoima-storage"
+  },
+  {
+   "suite": "tests/format_vectors.rs",
+   "passed": 2,
+   "failed": 0,
+   "ignored": 1,
+   "seconds": 0.0,
+   "crate": "qoima-storage"
+  },
+  {
+   "suite": "tests/storage.rs",
+   "passed": 14,
+   "failed": 0,
+   "ignored": 0,
+   "seconds": 0.03,
+   "crate": "qoima-storage"
+  },
+  {
+   "suite": "src/lib.rs",
+   "passed": 14,
+   "failed": 0,
+   "ignored": 0,
+   "seconds": 0.0,
+   "crate": "qoima-transport"
+  },
+  {
+   "suite": "tests/differential.rs",
+   "passed": 9,
+   "failed": 0,
+   "ignored": 0,
+   "seconds": 3.73,
+   "crate": "qoima-transport"
+  },
+  {
+   "suite": "tests/properties.rs",
+   "passed": 11,
+   "failed": 0,
+   "ignored": 0,
+   "seconds": 0.23,
+   "crate": "qoima-transport"
+  },
+  {
+   "suite": "tests/vectors.rs",
+   "passed": 18,
+   "failed": 0,
+   "ignored": 0,
+   "seconds": 0.01,
+   "crate": "qoima-transport"
+  },
+  {
+   "suite": "src/lib.rs",
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "seconds": 0.0,
+   "crate": "qoima-sim"
+  },
+  {
+   "suite": "tests/cli.rs",
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "seconds": 0.47,
+   "crate": "qoima-sim"
+  }
+ ],
+ "tallies": [
+  {
+   "area": "Storage format",
+   "source": "qoima vectors, read with RustCrypto",
+   "passed": 6
+  },
+  {
+   "area": "Storage format",
+   "source": "qoima vectors, reproduced",
+   "passed": 6
+  },
+  {
+   "area": "CBOR",
+   "source": "RFC 8949 (rejected encodings)",
+   "passed": 16
+  },
+  {
+   "area": "CBOR",
+   "source": "RFC 8949 Appendix A",
+   "passed": 24
+  },
+  {
+   "area": "QR alignment patterns",
+   "source": "ISO/IEC 18004 annex E",
+   "passed": 4
+  },
+  {
+   "area": "QR capacity",
+   "source": "ISO/IEC 18004 tables 1 and 7",
+   "passed": 7
+  },
+  {
+   "area": "QR format and version bits",
+   "source": "ISO/IEC 18004 annexes C and D",
+   "passed": 2
+  },
+  {
+   "area": "QR Reed-Solomon",
+   "source": "ISO/IEC 18004 annex I",
+   "passed": 1
+  },
+  {
+   "area": "Bytewords",
+   "source": "BCR-2020-012",
+   "passed": 7
+  },
+  {
+   "area": "CRC-32",
+   "source": "BCR-2024-001",
+   "passed": 1
+  },
+  {
+   "area": "crypto-output",
+   "source": "BCR-2020-010",
+   "passed": 1
+  },
+  {
+   "area": "crypto-output",
+   "source": "BCR-2020-010 (refused)",
+   "passed": 1
+  },
+  {
+   "area": "Fountain decoder",
+   "source": "BCR-2024-001",
+   "passed": 1
+  },
+  {
+   "area": "Degree chooser",
+   "source": "BCR-2024-001",
+   "passed": 1000
+  },
+  {
+   "area": "Fountain encoder",
+   "source": "BCR-2024-001",
+   "passed": 20
+  },
+  {
+   "area": "Fragment chooser",
+   "source": "BCR-2024-001",
+   "passed": 50
+  },
+  {
+   "area": "Fragment length",
+   "source": "BCR-2024-001",
+   "passed": 2
+  },
+  {
+   "area": "Fountain part CBOR",
+   "source": "BCR-2024-001",
+   "passed": 1
+  },
+  {
+   "area": "Partition",
+   "source": "BCR-2024-001",
+   "passed": 11
+  },
+  {
+   "area": "Alias sampler",
+   "source": "BCR-2024-001",
+   "passed": 500
+  },
+  {
+   "area": "Shuffle",
+   "source": "BCR-2024-001",
+   "passed": 10
+  },
+  {
+   "area": "UR",
+   "source": "BCR-2020-005",
+   "passed": 4
+  },
+  {
+   "area": "Xoshiro256**",
+   "source": "BCR-2024-001",
+   "passed": 302
+  },
+  {
+   "area": "crypto-account",
+   "source": "BCR-2020-015",
+   "passed": 1
+  },
+  {
+   "area": "crypto-account",
+   "source": "BCR-2020-015 (export)",
+   "passed": 1
+  }
+ ],
+ "properties": [
+  {
+   "crate": "qoima-storage",
+   "name": "entries_round_trip",
+   "cases": 64,
+   "oracle": ""
+  },
+  {
+   "crate": "qoima-storage",
+   "name": "tampered_record_is_rejected",
+   "cases": 64,
+   "oracle": ""
+  },
+  {
+   "crate": "qoima-storage",
+   "name": "tampered_key_blob_never_unlocks",
+   "cases": 64,
+   "oracle": ""
+  },
+  {
+   "crate": "qoima-storage",
+   "name": "counter_survives_crash_before_check",
+   "cases": 64,
+   "oracle": ""
+  },
+  {
+   "crate": "qoima-transport",
+   "name": "bytewords_match_ur",
+   "cases": 512,
+   "oracle": "ur"
+  },
+  {
+   "crate": "qoima-transport",
+   "name": "single_part_ur_matches",
+   "cases": 512,
+   "oracle": "ur"
+  },
+  {
+   "crate": "qoima-transport",
+   "name": "multi_part_ur_matches",
+   "cases": 512,
+   "oracle": "ur"
+  },
+  {
+   "crate": "qoima-transport",
+   "name": "each_side_decodes_the_other",
+   "cases": 512,
+   "oracle": "ur"
+  },
+  {
+   "crate": "qoima-transport",
+   "name": "fountain_parts_match_ur",
+   "cases": 512,
+   "oracle": "ur"
+  },
+  {
+   "crate": "qoima-transport",
+   "name": "qr_symbols_match_qrcode",
+   "cases": 128,
+   "oracle": "qrcode, rqrr"
+  },
+  {
+   "crate": "qoima-transport",
+   "name": "qr_alphanumeric_urs_decode",
+   "cases": 128,
+   "oracle": "rqrr"
+  },
+  {
+   "crate": "qoima-transport",
+   "name": "cbor_round_trip",
+   "cases": 256,
+   "oracle": ""
+  },
+  {
+   "crate": "qoima-transport",
+   "name": "cbor_accepts_only_its_own_encoding",
+   "cases": 256,
+   "oracle": ""
+  },
+  {
+   "crate": "qoima-transport",
+   "name": "bytewords_round_trip",
+   "cases": 256,
+   "oracle": ""
+  },
+  {
+   "crate": "qoima-transport",
+   "name": "bytewords_catch_a_changed_letter",
+   "cases": 256,
+   "oracle": ""
+  },
+  {
+   "crate": "qoima-transport",
+   "name": "fountain_recovers_from_lost_and_reordered_parts",
+   "cases": 256,
+   "oracle": ""
+  },
+  {
+   "crate": "qoima-transport",
+   "name": "fountain_part_cbor_round_trip",
+   "cases": 256,
+   "oracle": ""
+  },
+  {
+   "crate": "qoima-transport",
+   "name": "multi_part_ur_round_trip",
+   "cases": 256,
+   "oracle": ""
+  },
+  {
+   "crate": "qoima-transport",
+   "name": "account_export_round_trip",
+   "cases": 256,
+   "oracle": ""
+  },
+  {
+   "crate": "qoima-transport",
+   "name": "psbt_payload_round_trip",
+   "cases": 256,
+   "oracle": ""
+  }
+ ],
+ "unit": [
+  "wrong_pins_count_down_then_wipe",
+  "default_limit_is_ten",
+  "wrong_device_secret_is_a_wrong_pin",
+  "missing_counter_leaves_one_attempt",
+  "counter_at_limit_wipes_without_checking",
+  "records_cannot_be_moved_between_slots",
+  "store_failure_before_the_check_does_not_check_the_pin",
+  "debug_output_has_no_secrets",
+  "every_version_and_level_decodes_at_capacity",
+  "rendered_symbols_are_found_in_an_image"
+ ],
+ "diff_scale": 8,
+ "oracles": {
+  "argon2": "0.6.0",
+  "chacha20poly1305": "0.11.0",
+  "hmac": "0.13.0",
+  "proptest": "1.12.0",
+  "qrcode": "0.14.1",
+  "rqrr": "0.11.0",
+  "ur": "0.5.2"
+ },
+ "runtime_dependencies": {
+  "qoima-storage": [
+   "qoima-crypto"
+  ],
+  "qoima-transport": [
+   "qoima-core",
+   "qoima-crypto"
+  ],
+  "qoima-sim": [
+   "qoima-core",
+   "qoima-crypto",
+   "qoima-storage",
+   "qoima-transport"
+  ]
+ },
+ "e2e": {
+  "node": "Bitcoin Core 30.2.0",
+  "passed": true,
+  "frames_in": "14",
+  "frames_lost": "1",
+  "txid": "6e65b667c35b588f057f7901a30f6f0624cacf656fc5511f169da02642c865d8",
+  "balance_ok": "1"
+ },
+ "fuzz": [
+  {
+   "target": "cbor_decode",
+   "runs": 22739909,
+   "seconds": 301,
+   "coverage": 756,
+   "features": 2589,
+   "corpus": 708,
+   "crashes": 0,
+   "seed_files": 1408
+  },
+  {
+   "target": "fountain_decode",
+   "runs": 646349,
+   "seconds": 301,
+   "coverage": 831,
+   "features": 5089,
+   "corpus": 802,
+   "crashes": 0,
+   "seed_files": 0
+  },
+  {
+   "target": "storage_parse",
+   "runs": 71691894,
+   "seconds": 301,
+   "coverage": 656,
+   "features": 984,
+   "corpus": 146,
+   "crashes": 0,
+   "seed_files": 0
+  },
+  {
+   "target": "ur_decode",
+   "runs": 18384745,
+   "seconds": 301,
+   "coverage": 237,
+   "features": 1027,
+   "corpus": 399,
+   "crashes": 0,
+   "seed_files": 0
+  }
+ ],
+ "fuzz_notes": [
+  "Each target ran for 300 s on one core under AddressSanitizer, without a seed corpus except cbor_decode (1,408 inputs kept by its first run).",
+  "That first cbor_decode run stopped after 4.4 million executions at libFuzzer's 2 GB memory limit. Its saved input alone uses 50 MB, and without the sanitizer the target stays at 32 MB for 11.4 million executions. With AddressSanitizer's allocation stack traces off (malloc_context_size=0), the run in the table levelled off at 515 MB, so the growth was the sanitizer's own bookkeeping, not a leak. fountain_decode ran the same way (36 MB without the sanitizer); it is slower because each input runs the whole decoder over many parts."
+ ],
+ "dudect": null
+}
