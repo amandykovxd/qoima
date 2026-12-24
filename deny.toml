@@ -1,5 +1,5 @@
 # cargo-deny: https://embarkstudios.github.io/cargo-deny/
-# The runtime graph is qoima-core -> qoima-crypto and nothing else. Everything
+# The runtime graph has only qoima crates in it. Everything
 # checked here beyond that is a test oracle or tooling (dev-dependencies).
 
 [graph]

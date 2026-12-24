@@ -23,6 +23,8 @@ secp256k1 = "0.33"
 qoima-core = { path = "../crates/qoima-core" }
 bitcoin = "0.32"
 qoima-storage = { path = "../crates/qoima-storage" }
+qoima-transport = { path = "../crates/qoima-transport" }
+ur = "0.5.2"
 
 [workspace]
 members = ["."]
@@ -98,6 +100,20 @@ bench = false
 [[bin]]
 name = "storage_parse"
 path = "fuzz_targets/storage_parse.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ur_decode"
+path = "fuzz_targets/ur_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "cbor_decode"
+path = "fuzz_targets/cbor_decode.rs"
 test = false
 doc = false
 bench = false
