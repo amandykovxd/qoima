@@ -22,9 +22,11 @@ established libraries.
 
 Status: pre-release (0.x). An independent security audit is planned before 1.0.
 
-The cryptography crate and the Bitcoin layer (BIP-39/32/84, descriptors, PSBT
-review and signing) are done. Encrypted storage, the desktop simulator and the
-firmware come next.
+The cryptography, the Bitcoin layer (BIP-39/32/84, descriptors, PSBT review
+and signing), the encrypted storage with the bank vault, the QR transport
+(BC-UR with fountain codes, own QR encoder) and the desktop simulator are done.
+The RP2350 firmware boots and runs its self-tests; display, buttons and microSD
+come next.
 
 ## Why qoima
 
@@ -42,8 +44,8 @@ firmware come next.
   keys and shows every address, amount and fee before it signs. A wallet that
   lies about change gets flagged.
 - **Coins and bank details in one vault.** The PIN-locked store (Argon2id and
-  XChaCha20-Poly1305, landing in 0.1) keeps account numbers, IBANs, cards and
-  bank passwords next to the seed.
+  XChaCha20-Poly1305) keeps account numbers, IBANs, cards and bank passwords
+  next to the seed. By default, ten wrong PINs erase the keys.
 - **Hardware anyone can buy.** Designed for the $5 Raspberry Pi Pico 2
   (RP2350) and a small screen with buttons.
 
@@ -53,25 +55,52 @@ firmware come next.
 
 Your online wallet builds the transaction and holds no keys. qoima shows you
 every output on its own screen, signs only after you confirm, and answers with
-a QR code. Tested end to end with Bitcoin Core; Sparrow and other wallets come
-with the QR transport in 0.1.
+a QR code. Tested end to end with Bitcoin Core, including a run where the
+transaction crosses as animated QR frames with one frame lost on the way. The
+transport speaks BC-UR (crypto-psbt, crypto-account), the format air-gapped
+wallets such as Sparrow use, and is checked against the Blockchain Commons
+vectors and the ur crate.
 
 ## Proof, not promises
 
 qoima writes its own cryptography, so it has to prove it. Every number here
 comes from a run of the test suite.
 
-<img src="docs/assets/stats.svg" alt="0 runtime dependencies, 3,280 of 3,280 Wycheproof cases, 3,379 official test vectors, 117 million fuzz executions with 0 failures, 416,000 differential cases, 107 tests" width="100%">
+<img src="docs/assets/stats.svg" alt="0 runtime dependencies, 3,280 of 3,280 Wycheproof cases, 5,358 known-answer vectors, 231 million fuzz executions with 0 failures, 421,376 property-test cases, 185 tests" width="100%">
 
-<img src="docs/assets/fuzzing.svg" alt="Fuzz executions per target, from 78.7 million for diff_pubkey to 0.8 million for diff_ecdsa, all without failures" width="100%">
+<img src="docs/assets/fuzzing.svg" alt="Fuzz executions for 13 targets, from 78.7 million for diff_pubkey to 0.6 million for fountain_decode, all without failures" width="100%">
 
 The full tables, with spec sections, vector sources and timing checks, are in
-the reports: [cryptography](docs/reports/qoima-crypto-verification.pdf) and
-[Bitcoin layer](docs/reports/qoima-bitcoin-verification.pdf) (PDF).
+the reports (PDF): [cryptography](docs/reports/qoima-crypto-verification.pdf),
+[Bitcoin layer](docs/reports/qoima-bitcoin-verification.pdf) and
+[storage and transport](docs/reports/qoima-storage-transport-verification.pdf).
 
 ## Roadmap
 
-<img src="docs/assets/roadmap.svg" alt="Done: cryptography core, Bitcoin layer and PSBT review, Bitcoin Core end to end. In progress: vault, QR codes, simulator. Planned: RP2350 firmware, Ethereum with EIP-712, Shamir backups and multisig, independent audit and 1.0" width="100%">
+<img src="docs/assets/roadmap.svg" alt="Done: cryptography core, Bitcoin layer and PSBT review, Bitcoin Core end to end, vault, QR codes and simulator. In progress: RP2350 firmware. Planned: Ethereum with EIP-712, Shamir backups and multisig, independent audit and 1.0" width="100%">
+
+## Try it
+
+The simulator runs the same flows the device will, on regtest by default:
+
+```sh
+cargo run -p qoima-sim -- init               # new seed, PIN, encrypted store
+cargo run -p qoima-sim -- receive            # address and its QR code
+cargo run -p qoima-sim -- export-account     # descriptor, zpub, ur:crypto-account
+cargo run -p qoima-sim -- sign --file tx.txt # review screen, then a signed PSBT
+cargo run -p qoima-sim -- vault add bank     # a bank account in the vault
+```
+
+The full suite and the Bitcoin Core end-to-end test:
+
+```sh
+cargo test
+BITCOIND_EXE=$(sh e2e/fetch-bitcoind.sh e2e/target/bitcoind) cargo test --manifest-path e2e/Cargo.toml
+```
+
+More: [threat model](docs/threat-model.md), [storage format](docs/format.md),
+[hardware plan](docs/hardware.md), [security policy](SECURITY.md),
+[changelog](CHANGELOG.md).
 
 ## Get in early
 
@@ -88,10 +117,6 @@ jump in:
   report what falls out.
 - **Make the screen impossible to misread.** The review screen is where users
   win or lose. Ideas and mockups are welcome.
-
-```sh
-cargo test    # vectors, Wycheproof, differential tests
-```
 
 Open an issue, send a pull request, or star the repository to follow the
 build. Security problems go through private reporting, see

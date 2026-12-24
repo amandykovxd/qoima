@@ -80,14 +80,17 @@ def wordmark(color=PAPER, accent=GOLD):
 def load():
     crypto = json.loads((REPORTS / "qoima-crypto-verification.json").read_text())
     bitcoin = json.loads((REPORTS / "qoima-bitcoin-verification.json").read_text())
-    return crypto, bitcoin
+    transport = json.loads((REPORTS / "qoima-storage-transport-verification.json").read_text())
+    return crypto, bitcoin, transport
 
 
-def numbers(crypto, bitcoin):
+def numbers(crypto, bitcoin, transport):
     kat = sum(t["passed"] for t in crypto["tallies"] if not t["source"].startswith("Wycheproof"))
     kat += sum(t["passed"] for t in bitcoin["tallies"] if t["area"] != "PSBT review")
+    kat += sum(t["passed"] for t in transport["tallies"])
     wy = sum(sum(v.values()) for v in crypto["wycheproof"].values())
-    fuzz = crypto["fuzz"] + bitcoin["fuzz"]
+    fuzz = crypto["fuzz"] + bitcoin["fuzz"] + transport["fuzz"]
+    e2e = bitcoin["e2e"]["passed"] + (1 if transport["e2e"].get("passed") is True else 0)
     return {
         "deps": len(crypto["runtime_dependencies"]),
         "wycheproof": wy,
@@ -96,8 +99,8 @@ def numbers(crypto, bitcoin):
         "fuzz_crashes": sum(f["crashes"] for f in fuzz),
         "fuzz": fuzz,
         "fuzz_seconds": max(f["seconds"] for f in fuzz),
-        "props": sum(p["cases"] for p in crypto["properties"] + bitcoin["properties"]),
-        "tests": sum(s["passed"] for s in crypto["suites"] + bitcoin["suites"]) + bitcoin["e2e"]["passed"],
+        "props": sum(p["cases"] for p in crypto["properties"] + bitcoin["properties"] + transport["properties"]),
+        "tests": sum(s["passed"] for s in crypto["suites"] + bitcoin["suites"] + transport["suites"]) + e2e,
         "core": bitcoin["e2e"]["node"].removesuffix(".0"),
     }
 
@@ -128,9 +131,9 @@ def stats(n):
     tiles = [
         (str(n["deps"]), "runtime dependencies in the signing core"),
         (f"{n['wycheproof']:,} / {n['wycheproof']:,}", "Wycheproof edge cases passed"),
-        (f"{n['kat']:,}", "official test vectors: NIST, RFC, BIP"),
+        (f"{n['kat']:,}", "known-answer vectors: NIST, RFC, BIP, BCR"),
         (short(n["fuzz_runs"]), f"fuzz executions, {n['fuzz_crashes']} failures"),
-        (f"{n['props']:,}", "differential cases against reference libraries"),
+        (f"{n['props']:,}", "property-test cases, mostly differential"),
         (str(n["tests"]), f"tests, including {n['core']} end to end"),
     ]
     body = [card(w, h)]
@@ -154,6 +157,10 @@ ORACLE = {
     "psbt_parse": "rust-bitcoin",
     "address_parse": "rust-bitcoin",
     "psbt_review": "invariants",
+    "ur_decode": "ur crate",
+    "cbor_decode": "invariants",
+    "fountain_decode": "invariants",
+    "storage_parse": "invariants",
 }
 
 
@@ -171,7 +178,7 @@ def fuzz_chart(n):
     body = [card(w, h)]
     body.append(text(48, 68, f"Fuzzing: {short(n['fuzz_runs'])} executions, {n['fuzz_crashes']} failures", 28, weight=600))
     body.append(text(48, 102, f"{n['fuzz_seconds']} s per target. Each differential target feeds the same input to qoima and to a reference", 16, MUTED))
-    body.append(text(48, 124, "library and requires the same answer; psbt_review checks the review's own invariants. Log scale.", 16, MUTED))
+    body.append(text(48, 124, "library and requires the same answer; the others check qoima's own invariants. Log scale.", 16, MUTED))
     bottom = top + row_h * len(rows)
     for v, lab in ((1e6, "1M"), (1e7, "10M"), (1e8, "100M")):
         body.append(f'<path d="M{x(v):.1f} {top - 8} V{bottom}" stroke="{HAIR}" stroke-width="1"/>')
@@ -249,8 +256,8 @@ ROADMAP = [
     ("Cryptography", "core", "done"),
     ("Bitcoin layer,", "PSBT review", "done"),
     ("Bitcoin Core", "end to end", "done"),
-    ("Vault, QR codes,", "simulator", "now"),
-    ("RP2350", "firmware", "next"),
+    ("Vault, QR codes,", "simulator", "done"),
+    ("RP2350", "firmware", "now"),
     ("Ethereum", "(EIP-712)", "next"),
     ("Shamir backups,", "multisig", "next"),
     ("Independent", "audit, 1.0", "next"),
@@ -310,8 +317,8 @@ def logos():
 
 
 def main():
-    crypto, bitcoin = load()
-    n = numbers(crypto, bitcoin)
+    crypto, bitcoin, transport = load()
+    n = numbers(crypto, bitcoin, transport)
     files = {
         "banner.svg": banner(),
         "stats.svg": stats(n),

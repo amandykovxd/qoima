@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="312" viewBox="0 0 1280 312" role="img" aria-label="qoima verification in numbers: 0 runtime dependencies in the signing core; 3,280 / 3,280 Wycheproof edge cases passed; 3,379 official test vectors: NIST, RFC, BIP; 117M fuzz executions, 0 failures; 416,000 differential cases against reference libraries; 107 tests, including Bitcoin Core 30.2 end to end">
-<title>qoima verification in numbers: 0 runtime dependencies in the signing core; 3,280 / 3,280 Wycheproof edge cases passed; 3,379 official test vectors: NIST, RFC, BIP; 117M fuzz executions, 0 failures; 416,000 differential cases against reference libraries; 107 tests, including Bitcoin Core 30.2 end to end</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="312" viewBox="0 0 1280 312" role="img" aria-label="qoima verification in numbers: 0 runtime dependencies in the signing core; 3,280 / 3,280 Wycheproof edge cases passed; 5,358 known-answer vectors: NIST, RFC, BIP, BCR; 231M fuzz executions, 0 failures; 421,376 property-test cases, mostly differential; 185 tests, including Bitcoin Core 30.2 end to end">
+<title>qoima verification in numbers: 0 runtime dependencies in the signing core; 3,280 / 3,280 Wycheproof edge cases passed; 5,358 known-answer vectors: NIST, RFC, BIP, BCR; 231M fuzz executions, 0 failures; 421,376 property-test cases, mostly differential; 185 tests, including Bitcoin Core 30.2 end to end</title>
 <rect width="1280" height="312" rx="20" fill="#0F1419"/>
 <rect x="48.0" y="44" width="32" height="3" rx="1.5" fill="#CC9130"/>
 <text x="48.0" y="100" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="600" fill="#F3EFE6" text-anchor="start">0</text>
@@ -8,15 +8,15 @@
 <text x="442.7" y="100" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="600" fill="#F3EFE6" text-anchor="start">3,280 / 3,280</text>
 <text x="442.7" y="132" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#9AA0A8" text-anchor="start">Wycheproof edge cases passed</text>
 <rect x="837.3" y="44" width="32" height="3" rx="1.5" fill="#CC9130"/>
-<text x="837.3" y="100" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="600" fill="#F3EFE6" text-anchor="start">3,379</text>
-<text x="837.3" y="132" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#9AA0A8" text-anchor="start">official test vectors: NIST, RFC, BIP</text>
+<text x="837.3" y="100" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="600" fill="#F3EFE6" text-anchor="start">5,358</text>
+<text x="837.3" y="132" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#9AA0A8" text-anchor="start">known-answer vectors: NIST, RFC, BIP, BCR</text>
 <rect x="48.0" y="168" width="32" height="3" rx="1.5" fill="#CC9130"/>
-<text x="48.0" y="224" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="600" fill="#F3EFE6" text-anchor="start">117M</text>
+<text x="48.0" y="224" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="600" fill="#F3EFE6" text-anchor="start">231M</text>
 <text x="48.0" y="256" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#9AA0A8" text-anchor="start">fuzz executions, 0 failures</text>
 <rect x="442.7" y="168" width="32" height="3" rx="1.5" fill="#CC9130"/>
-<text x="442.7" y="224" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="600" fill="#F3EFE6" text-anchor="start">416,000</text>
-<text x="442.7" y="256" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#9AA0A8" text-anchor="start">differential cases against reference libraries</text>
+<text x="442.7" y="224" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="600" fill="#F3EFE6" text-anchor="start">421,376</text>
+<text x="442.7" y="256" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#9AA0A8" text-anchor="start">property-test cases, mostly differential</text>
 <rect x="837.3" y="168" width="32" height="3" rx="1.5" fill="#CC9130"/>
-<text x="837.3" y="224" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="600" fill="#F3EFE6" text-anchor="start">107</text>
+<text x="837.3" y="224" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="600" fill="#F3EFE6" text-anchor="start">185</text>
 <text x="837.3" y="256" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#9AA0A8" text-anchor="start">tests, including Bitcoin Core 30.2 end to end</text>
 </svg>
