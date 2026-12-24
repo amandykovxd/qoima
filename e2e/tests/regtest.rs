@@ -7,8 +7,9 @@
 //! animated UR frames (with one frame lost) and comes back as UR frames.
 //!
 //! Regtest only: the node is local, the coins are mined in the test and
-//! worthless. The `bitcoind` binary comes from `BITCOIND_EXE` or is
-//! downloaded and checked against Bitcoin Core's SHA256SUMS by corepc-node.
+//! worthless. The `bitcoind` binary comes from `BITCOIND_EXE`; CI sets it
+//! with `fetch-bitcoind.sh`, which checks the release archive's SHA256
+//! before unpacking it.
 
 use corepc_node::serde_json::{Value, json};
 use corepc_node::{Client, Conf, Node};
@@ -20,7 +21,8 @@ use qoima_core::review::{self, Destination, Owner, Warning};
 use qoima_core::{address, descriptor};
 
 fn start() -> Node {
-    let exe = corepc_node::exe_path().expect("bitcoind: set BITCOIND_EXE or build with the download feature");
+    let exe = corepc_node::exe_path()
+        .expect("bitcoind: set BITCOIND_EXE, e.g. BITCOIND_EXE=$(sh e2e/fetch-bitcoind.sh e2e/target/bitcoind)");
     let mut conf = Conf::default();
     conf.wallet = Some("miner".to_string());
     let node = Node::with_conf(exe, &conf).expect("start bitcoind");
