@@ -1,0 +1,26 @@
+# Security policy
+
+## Reporting a vulnerability
+
+Report vulnerabilities through
+[GitHub private vulnerability reporting](https://github.com/amandykovxd/qoima/security/advisories/new).
+Please do not open a public issue first. A useful report names the commit,
+the affected file or function, and an input that shows the problem.
+
+Fixes land on `main`. There are no releases yet.
+
+## Audit status
+
+qoima has not been audited. An independent security audit is planned before
+1.0. What has been verified so far, with numbers, is in
+[docs/reports](docs/reports/).
+
+## Known limits
+
+- No secure element. On the planned RP2350 board, keys live in ordinary flash
+  and RAM, so physical side-channel and fault-injection attacks are outside
+  what the software alone can defend against.
+- Constant-time behaviour has been checked statistically (dudect) on the
+  development machine only. It still has to be measured on the RP2350.
+- Zeroization covers the buffers the code owns. Copies the compiler makes in
+  registers or on the stack are not erased.
