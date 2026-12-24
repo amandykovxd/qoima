@@ -108,10 +108,16 @@ def oracle_for(prop):
 
 
 def parse_ct(dirpaths):
-    """dudect logs, one directory per measuring session."""
+    """dudect logs, one directory per measuring session. A directory may be
+    given as DIR:SECONDS:NOTE to record how long each run lasted and which
+    code was measured."""
     out = []
-    for run, dirpath in enumerate(dirpaths, 1):
-        out += parse_ct_dir(dirpath, run)
+    for run, spec in enumerate(dirpaths, 1):
+        dirpath, secs, note = (spec.split(":", 2) + ["", ""])[:3]
+        for c in parse_ct_dir(dirpath, run):
+            c["seconds"] = int(secs) if secs else None
+            c["note"] = note
+            out.append(c)
     order = list(CT_BENCH)
     out.sort(key=lambda c: (order.index(c["bench"]) if c["bench"] in order else len(order), c["run"]))
     return out
@@ -169,7 +175,15 @@ def open_question(ct):
     for bench, (op, _) in CT_BENCH.items():
         runs = [c for c in ct if c["bench"] == bench]
         crossed = [c for c in runs if c["peak_t"] >= 5]
-        if crossed and not bench.startswith("aead_open_control"):
+        if not crossed or bench.startswith("aead_open_control"):
+            continue
+        later = [c for c in runs if c["run"] > max(x["run"] for x in crossed)]
+        if later and all(c["peak_t"] < 5 for c in later):
+            out.append(f"{op} crossed 5 in {len(crossed)} early sessions (largest "
+                       f"{max(c['peak_t'] for c in crossed):.2f}); in the {len(later)} later, longer sessions "
+                       f"after the barrier it stayed below {max(c['peak_t'] for c in later):.2f}. These runs cannot "
+                       f"tell whether the barrier removed a real difference or the early readings were noise. ")
+        else:
             out.append(f"{op} crossed 5 in {len(crossed)} of {len(runs)} sessions (largest "
                        f"{max(c['peak_t'] for c in crossed):.2f}); this is not settled and needs a longer run. ")
     return "".join(out)
@@ -246,12 +260,15 @@ def render(args):
                 verdict = "crossed 5, below at the end"
             else:
                 verdict = "below 5 throughout"
-            rows.append([op, classes, c["run"], fmt_int(c["samples"]), f"{abs(c['max_t']):.2f}", f"{c['peak_t']:.2f}",
+            session = str(c["run"])
+            if c.get("seconds"):
+                session += f" ({c['seconds']} s{', ' + c['note'] if c.get('note') else ''})"
+            rows.append([op, classes, session, fmt_int(c["samples"]), f"{abs(c['max_t']):.2f}", f"{c['peak_t']:.2f}",
                          verdict])
         parts.append(table(["Operation", "Input classes", "Session", "Samples", "|t| at end", "Largest |t| seen",
-                            "Reading"], rows, numeric=(2, 3, 4, 5)))
+                            "Reading"], rows, numeric=(3, 4, 5)))
         control = [c["peak_t"] for c in d["ct"] if c["bench"].startswith("aead_open_control")]
-        secs = f"{d['ct_seconds']} s per run; " if d.get("ct_seconds") else ""
+        secs = f"{d['ct_seconds']} s per run; " if d.get("ct_seconds") and not d["ct"][0].get("seconds") else ""
         parts.append(f"<p class='note'>dudect continuous mode, {secs}|t| is the largest over dudect's percentile "
                      f"crops, which pushes it up even when nothing differs"
                      + (f": the control, with the same input in both classes, reached {max(control):.2f}" if control
@@ -271,7 +288,8 @@ def main():
     c = sub.add_parser("collect")
     c.add_argument("--diff-scale", type=int, default=40)
     c.add_argument("--fuzz-logs")
-    c.add_argument("--ct-logs", action="append", help="directory of run_ct.sh logs; repeat for more sessions")
+    c.add_argument("--ct-logs", action="append",
+                   help="directory of run_ct.sh logs, optionally DIR:SECONDS:NOTE; repeat for more sessions")
     c.add_argument("--ct-seconds", type=int, help="seconds per dudect run")
     r = sub.add_parser("render")
     r.add_argument("json", nargs="?", default=str(OUT / "qoima-crypto-verification.json"))

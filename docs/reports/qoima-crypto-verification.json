@@ -1,7 +1,7 @@
 {
  "date": "2026-12-24",
- "commit": "38e2d08112a0",
- "crypto_source_commit": "c25b85719261",
+ "commit": "50fbdcc56b04",
+ "crypto_source_commit": "50fbdcc56b04",
  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
  "host": "aarch64-apple-darwin",
  "cpu": "Apple M4",
@@ -11,35 +11,35 @@
    "passed": 6,
    "failed": 0,
    "ignored": 0,
-   "seconds": 0.0
+   "seconds": 0.01
   },
   {
    "suite": "tests/differential.rs",
    "passed": 16,
    "failed": 0,
    "ignored": 0,
-   "seconds": 6.19
+   "seconds": 6.61
   },
   {
    "suite": "tests/hash_vectors.rs",
    "passed": 8,
    "failed": 0,
    "ignored": 0,
-   "seconds": 0.18
+   "seconds": 0.2
   },
   {
    "suite": "tests/kdf_aead_vectors.rs",
    "passed": 13,
    "failed": 0,
    "ignored": 0,
-   "seconds": 0.01
+   "seconds": 0.02
   },
   {
    "suite": "tests/secp256k1_vectors.rs",
    "passed": 8,
    "failed": 0,
    "ignored": 0,
-   "seconds": 0.12
+   "seconds": 0.13
   }
  ],
  "tallies": [
@@ -89,8 +89,8 @@
    "passed": 58
   },
   {
-   "primitive": "ChaCha20-Poly1305",
-   "source": "RFC 8439 appendix A.5",
+   "primitive": "Argon2id",
+   "source": "RFC 9106 section 5.3",
    "passed": 1
   },
   {
@@ -99,8 +99,8 @@
    "passed": 5
   },
   {
-   "primitive": "Argon2id",
-   "source": "RFC 9106 section 5.3",
+   "primitive": "ChaCha20-Poly1305",
+   "source": "RFC 8439 appendix A.5",
    "passed": 1
   },
   {
@@ -232,7 +232,7 @@
   }
  },
  "diff_scale": 40,
- "diff_seconds": 6.19,
+ "diff_seconds": 6.61,
  "properties": [
   {
    "name": "sha256_matches",
@@ -322,8 +322,8 @@
   "hmac": "0.13.0",
   "pbkdf2": "0.13.0",
   "ripemd": "0.2.0",
-  "secp256k1": "0.33.1",
-  "secp256k1-sys": "0.14.1",
+  "secp256k1": "0.29.100",
+  "secp256k1-sys": "0.10.1",
   "sha2": "0.11.3"
  },
  "runtime_dependencies": [],
@@ -387,7 +387,9 @@
    "max_t": 1.64556,
    "max_tau": 0.00161,
    "peak_t": 3.62824,
-   "updates": 152
+   "updates": 152,
+   "seconds": 180,
+   "note": "before barrier"
   },
   {
    "bench": "ecdsa_sign_fixed_vs_random",
@@ -396,7 +398,9 @@
    "max_t": -2.07445,
    "max_tau": -0.00345,
    "peak_t": 3.15874,
-   "updates": 477
+   "updates": 477,
+   "seconds": 180,
+   "note": "before barrier"
   },
   {
    "bench": "tag_compare_equal_vs_first_byte",
@@ -405,7 +409,9 @@
    "max_t": 0.98209,
    "max_tau": 5e-05,
    "peak_t": 2.32213,
-   "updates": 2545
+   "updates": 2545,
+   "seconds": 180,
+   "note": "before barrier"
   },
   {
    "bench": "aead_open_forged_first_vs_last_byte",
@@ -414,7 +420,9 @@
    "max_t": -5.36016,
    "max_tau": -0.00026,
    "peak_t": 5.67081,
-   "updates": 10351
+   "updates": 10351,
+   "seconds": 180,
+   "note": "before barrier"
   },
   {
    "bench": "aead_open_forged_first_vs_last_byte",
@@ -423,7 +431,31 @@
    "max_t": -3.19345,
    "max_tau": -0.00017,
    "peak_t": 5.32685,
-   "updates": 8376
+   "updates": 8376,
+   "seconds": 180,
+   "note": "before barrier"
+  },
+  {
+   "bench": "aead_open_forged_first_vs_last_byte",
+   "run": 3,
+   "samples": 1583465000,
+   "max_t": -2.95886,
+   "max_tau": -7e-05,
+   "peak_t": 3.20338,
+   "updates": 39641,
+   "seconds": 900,
+   "note": "with barrier"
+  },
+  {
+   "bench": "aead_open_forged_first_vs_last_byte",
+   "run": 4,
+   "samples": 1845798000,
+   "max_t": -1.5074,
+   "max_tau": -4e-05,
+   "peak_t": 2.80602,
+   "updates": 46297,
+   "seconds": 900,
+   "note": "with barrier"
   },
   {
    "bench": "aead_open_control_identical_classes",
@@ -432,8 +464,21 @@
    "max_t": 2.82565,
    "max_tau": 0.00016,
    "peak_t": 3.99573,
-   "updates": 10152
+   "updates": 10152,
+   "seconds": 180,
+   "note": "before barrier"
+  },
+  {
+   "bench": "aead_open_control_identical_classes",
+   "run": 3,
+   "samples": 1848920000,
+   "max_t": 1.04787,
+   "max_tau": 2e-05,
+   "peak_t": 2.34989,
+   "updates": 46223,
+   "seconds": 900,
+   "note": "with barrier"
   }
  ],
- "ct_seconds": 180
+ "ct_seconds": null
 }
