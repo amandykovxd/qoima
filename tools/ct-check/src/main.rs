@@ -123,9 +123,34 @@ fn aead_open_forged_first_vs_last_byte(runner: &mut CtRunner, rng: &mut BenchRng
     }
 }
 
+/// Control for the bench above: both classes get the same forged tag, so
+/// any |t| it reaches is the bias of the harness and the machine at that
+/// sample count, not a property of the code.
+fn aead_open_control_identical_classes(runner: &mut CtRunner, rng: &mut BenchRng) {
+    let key = [7u8; 32];
+    let nonce = [9u8; 12];
+    let mut msg = [0u8; 64];
+    rng.fill_bytes(&mut msg);
+    let mut ct = msg;
+    let mut tag = qoima_crypto::aead::chacha20poly1305_seal(&key, &nonce, b"", &mut ct).unwrap();
+    tag[0] ^= 1;
+    let mut inputs = Vec::with_capacity(SAMPLES * 2);
+    for _ in 0..SAMPLES * 2 {
+        let class = if rng.random::<bool>() { Class::Left } else { Class::Right };
+        inputs.push((class, tag));
+    }
+    for (class, t) in inputs {
+        runner.run_one(class, || {
+            let mut buf = ct;
+            core::hint::black_box(chacha20poly1305_open(&key, &nonce, b"", &mut buf, &t))
+        });
+    }
+}
+
 ctbench_main!(
     scalar_mul_fixed_vs_random,
     ecdsa_sign_fixed_vs_random,
     tag_compare_equal_vs_first_byte,
-    aead_open_forged_first_vs_last_byte
+    aead_open_forged_first_vs_last_byte,
+    aead_open_control_identical_classes
 );
