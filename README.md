@@ -10,8 +10,8 @@ established libraries.
 
 Status: pre-release (0.x). An independent security audit is planned before 1.0.
 
-The cryptography crate is done. The Bitcoin layer (BIP-39/32/84, descriptors,
-PSBT review and signing), encrypted storage, the desktop simulator and the
+The cryptography crate and the Bitcoin layer (BIP-39/32/84, descriptors, PSBT
+review and signing) are done. Encrypted storage, the desktop simulator and the
 firmware come next.
 
 ## How it is verified
@@ -25,20 +25,26 @@ firmware come next.
   run, and differential fuzzing (cargo-fuzz) against the same libraries.
 - Timing checks with dudect for scalar multiplication, signing, tag comparison
   and AEAD opening.
-- CI fails if `qoima-crypto` gains a runtime dependency.
-- With the Bitcoin layer: BIP vectors, differential tests against rust-bitcoin,
-  and end-to-end signing against Bitcoin Core on regtest.
+- Bitcoin layer: the vectors of BIP-39, 32, 84, 143, 173, 174, 350 and 380,
+  and differential tests and fuzzing against rust-bitcoin.
+- End to end on regtest: Bitcoin Core 30.2 watches our descriptors and builds
+  a PSBT, qoima reviews and signs it, Core broadcasts and mines it.
+- CI fails if `qoima-crypto` gains a runtime dependency, or `qoima-core` one
+  other than `qoima-crypto`.
 
-The numbers are in the
-[cryptography verification report](docs/reports/qoima-crypto-verification.pdf).
+The numbers are in two reports:
+[cryptography](docs/reports/qoima-crypto-verification.pdf) and
+[Bitcoin layer](docs/reports/qoima-bitcoin-verification.pdf).
 
 ## Layout
 
 | Path | Contents |
 | --- | --- |
 | `crates/qoima-crypto` | SHA-256/512, RIPEMD-160, HMAC, PBKDF2, BLAKE2b, Argon2id, ChaCha20-Poly1305, XChaCha20-Poly1305, HMAC_DRBG, secp256k1 and ECDSA. `no_std`, no dependencies, `unsafe` only in zeroization. |
-| `crates/qoima-crypto/tests/vectors` | Vendored test vectors, with sources and licences |
-| `fuzz` | Differential fuzz targets |
+| `crates/qoima-core` | BIP-39 mnemonics, BIP-32 keys, BIP-84 accounts and descriptors, addresses, transactions, PSBT v0, and the review screen that comes before signing. `no_std`, depends on `qoima-crypto` only. |
+| `crates/*/tests/vectors` | Vendored test vectors, with sources and licences |
+| `e2e` | End-to-end tests against Bitcoin Core on regtest |
+| `fuzz` | Fuzz targets, most of them differential |
 | `tools/ct-check` | dudect timing checks (run by hand, not in CI) |
 | `tools/report` | Scripts that produce the PDF reports from test output |
 
@@ -49,8 +55,9 @@ Rust 1.88 or newer.
 ```sh
 cargo test                                    # unit, vector and differential tests
 QOIMA_DIFF_SCALE=40 cargo test -p qoima-crypto --test differential
-cargo build -p qoima-crypto --target thumbv8m.main-none-eabihf
-cargo +nightly fuzz run diff_ecdsa            # needs cargo-fuzz
+cargo build -p qoima-core --target thumbv8m.main-none-eabihf
+cargo test --manifest-path e2e/Cargo.toml    # downloads Bitcoin Core 30.2, regtest only
+cargo +nightly fuzz run psbt_review           # needs cargo-fuzz
 cargo run --release -p ct-check               # on a quiet machine
 ```
 
