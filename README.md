@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/amandykovxd/qoima/actions/workflows/ci.yml"><img src="https://github.com/amandykovxd/qoima/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/qoima-wallet/qoima/actions/workflows/ci.yml"><img src="https://github.com/qoima-wallet/qoima/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
   <img src="https://img.shields.io/badge/runtime%20dependencies-0-CC9130?style=flat-square&labelColor=0F1419" alt="Runtime dependencies: 0">
   <img src="https://img.shields.io/badge/Wycheproof-3280%2F3280-CC9130?style=flat-square&labelColor=0F1419" alt="Wycheproof: 3280 of 3280 cases">
   <img src="https://img.shields.io/badge/no__std-yes-CC9130?style=flat-square&labelColor=0F1419" alt="no_std">
