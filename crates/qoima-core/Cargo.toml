@@ -1,0 +1,22 @@
+[package]
+name = "qoima-core"
+description = "Bitcoin layer of the qoima wallet: BIP-39/32/84, addresses, descriptors, PSBT review and signing"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+# The only runtime dependency. CI checks `cargo tree -e normal` shows nothing else.
+qoima-crypto = { path = "../qoima-crypto", features = ["alloc"] }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+bip39 = "2.2.2"
+bitcoin = { version = "0.32.103", features = ["rand-std"] }
+hex = "0.4.3"
+proptest = "1.11.0"
+serde_json = "1.0.157"

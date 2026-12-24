@@ -1,0 +1,321 @@
+{
+ "bip173": {
+  "valid_str": [
+   {
+    "s": "A12UEL5L"
+   },
+   {
+    "s": "a12uel5l"
+   },
+   {
+    "s": "an83characterlonghumanreadablepartthatcontainsthenumber1andtheexcludedcharactersbio1tt5tgs"
+   },
+   {
+    "s": "abcdef1qpzry9x8gf2tvdw0s3jn54khce6mua7lmqqqxw"
+   },
+   {
+    "s": "11qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqc8247j"
+   },
+   {
+    "s": "split1checkupstagehandshakeupstreamerranterredcaperred2y9e3w"
+   }
+  ],
+  "invalid_str": [
+   {
+    "s": " 1nwldj5",
+    "reason": "HRP character out of range"
+   },
+   {
+    "s": "\u007f1axkwrx",
+    "reason": "HRP character out of range"
+   },
+   {
+    "s": "\u00801eym55h",
+    "reason": "HRP character out of range"
+   },
+   {
+    "s": "an84characterslonghumanreadablepartthatcontainsthenumber1andtheexcludedcharactersbio1569pvx",
+    "reason": "overall max length exceeded"
+   },
+   {
+    "s": "pzry9x0s0muk",
+    "reason": "No separator character"
+   },
+   {
+    "s": "1pzry9x0s0muk",
+    "reason": "Empty HRP"
+   },
+   {
+    "s": "x1b4n0q5v",
+    "reason": "Invalid data character"
+   },
+   {
+    "s": "li1dgmt3",
+    "reason": "Too short checksum"
+   },
+   {
+    "s": "de1lg7wt\u00ff",
+    "reason": "Invalid character in checksum"
+   },
+   {
+    "s": "A1G7SGD8",
+    "reason": "checksum calculated with uppercase form of HRP"
+   },
+   {
+    "s": "10a06t8",
+    "reason": "empty HRP"
+   },
+   {
+    "s": "1qzzfhee",
+    "reason": "empty HRP"
+   }
+  ],
+  "valid_addr": [
+   {
+    "s": "BC1QW508D6QEJXTDG4Y5R3ZARVARY0C5XW7KV8F3T4",
+    "spk": "0014751e76e8199196d454941c45d1b3a323f1433bd6"
+   },
+   {
+    "s": "tb1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3q0sl5k7",
+    "spk": "00201863143c14c5166804bd19203356da136c985678cd4d27a1b8c6329604903262"
+   },
+   {
+    "s": "bc1pw508d6qejxtdg4y5r3zarvary0c5xw7kw508d6qejxtdg4y5r3zarvary0c5xw7k7grplx",
+    "spk": "5128751e76e8199196d454941c45d1b3a323f1433bd6751e76e8199196d454941c45d1b3a323f1433bd6"
+   },
+   {
+    "s": "BC1SW50QA3JX3S",
+    "spk": "6002751e"
+   },
+   {
+    "s": "bc1zw508d6qejxtdg4y5r3zarvaryvg6kdaj",
+    "spk": "5210751e76e8199196d454941c45d1b3a323"
+   },
+   {
+    "s": "tb1qqqqqp399et2xygdj5xreqhjjvcmzhxw4aywxecjdzew6hylgvsesrxh6hy",
+    "spk": "0020000000c4a5cad46221b2a187905e5266362b99d5e91c6ce24d165dab93e86433"
+   }
+  ],
+  "invalid_addr": [
+   {
+    "s": "tc1qw508d6qejxtdg4y5r3zarvary0c5xw7kg3g4ty",
+    "reason": "Invalid human-readable part"
+   },
+   {
+    "s": "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t5",
+    "reason": "Invalid checksum"
+   },
+   {
+    "s": "BC13W508D6QEJXTDG4Y5R3ZARVARY0C5XW7KN40WF2",
+    "reason": "Invalid witness version"
+   },
+   {
+    "s": "bc1rw5uspcuh",
+    "reason": "Invalid program length"
+   },
+   {
+    "s": "bc10w508d6qejxtdg4y5r3zarvary0c5xw7kw508d6qejxtdg4y5r3zarvary0c5xw7kw5rljs90",
+    "reason": "Invalid program length"
+   },
+   {
+    "s": "BC1QR508D6QEJXTDG4Y5R3ZARVARYV98GJ9P",
+    "reason": "Invalid program length for witness version 0 (per BIP141)"
+   },
+   {
+    "s": "tb1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3q0sL5k7",
+    "reason": "Mixed case"
+   },
+   {
+    "s": "bc1zw508d6qejxtdg4y5r3zarvaryvqyzf3du",
+    "reason": "zero padding of more than 4 bits"
+   },
+   {
+    "s": "tb1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3pjxtptv",
+    "reason": "Non-zero padding in 8-to-5 conversion"
+   },
+   {
+    "s": "bc1gmk9yu",
+    "reason": "Empty data section"
+   }
+  ]
+ },
+ "bip350": {
+  "valid_str": [
+   {
+    "s": "A1LQFN3A"
+   },
+   {
+    "s": "a1lqfn3a"
+   },
+   {
+    "s": "an83characterlonghumanreadablepartthatcontainsthetheexcludedcharactersbioandnumber11sg7hg6"
+   },
+   {
+    "s": "abcdef1l7aum6echk45nj3s0wdvt2fg8x9yrzpqzd3ryx"
+   },
+   {
+    "s": "11llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllludsr8"
+   },
+   {
+    "s": "split1checkupstagehandshakeupstreamerranterredcaperredlc445v"
+   },
+   {
+    "s": "?1v759aa"
+   }
+  ],
+  "invalid_str": [
+   {
+    "s": " 1xj0phk",
+    "reason": "HRP character out of range"
+   },
+   {
+    "s": "\u007f1g6xzxy",
+    "reason": "HRP character out of range"
+   },
+   {
+    "s": "\u00801vctc34",
+    "reason": "HRP character out of range"
+   },
+   {
+    "s": "an84characterslonghumanreadablepartthatcontainsthetheexcludedcharactersbioandnumber11d6pts4",
+    "reason": "overall max length exceeded"
+   },
+   {
+    "s": "qyrz8wqd2c9m",
+    "reason": "No separator character"
+   },
+   {
+    "s": "1qyrz8wqd2c9m",
+    "reason": "Empty HRP"
+   },
+   {
+    "s": "y1b0jsk6g",
+    "reason": "Invalid data character"
+   },
+   {
+    "s": "lt1igcx5c0",
+    "reason": "Invalid data character"
+   },
+   {
+    "s": "in1muywd",
+    "reason": "Too short checksum"
+   },
+   {
+    "s": "mm1crxm3i",
+    "reason": "Invalid character in checksum"
+   },
+   {
+    "s": "au1s5cgom",
+    "reason": "Invalid character in checksum"
+   },
+   {
+    "s": "M1VUXWEZ",
+    "reason": "checksum calculated with uppercase form of HRP"
+   },
+   {
+    "s": "16plkw9",
+    "reason": "empty HRP"
+   },
+   {
+    "s": "1p2gdwpf",
+    "reason": "empty HRP"
+   }
+  ],
+  "valid_addr": [
+   {
+    "s": "BC1QW508D6QEJXTDG4Y5R3ZARVARY0C5XW7KV8F3T4",
+    "spk": "0014751e76e8199196d454941c45d1b3a323f1433bd6"
+   },
+   {
+    "s": "tb1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3q0sl5k7",
+    "spk": "00201863143c14c5166804bd19203356da136c985678cd4d27a1b8c6329604903262"
+   },
+   {
+    "s": "bc1pw508d6qejxtdg4y5r3zarvary0c5xw7kw508d6qejxtdg4y5r3zarvary0c5xw7kt5nd6y",
+    "spk": "5128751e76e8199196d454941c45d1b3a323f1433bd6751e76e8199196d454941c45d1b3a323f1433bd6"
+   },
+   {
+    "s": "BC1SW50QGDZ25J",
+    "spk": "6002751e"
+   },
+   {
+    "s": "bc1zw508d6qejxtdg4y5r3zarvaryvaxxpcs",
+    "spk": "5210751e76e8199196d454941c45d1b3a323"
+   },
+   {
+    "s": "tb1qqqqqp399et2xygdj5xreqhjjvcmzhxw4aywxecjdzew6hylgvsesrxh6hy",
+    "spk": "0020000000c4a5cad46221b2a187905e5266362b99d5e91c6ce24d165dab93e86433"
+   },
+   {
+    "s": "tb1pqqqqp399et2xygdj5xreqhjjvcmzhxw4aywxecjdzew6hylgvsesf3hn0c",
+    "spk": "5120000000c4a5cad46221b2a187905e5266362b99d5e91c6ce24d165dab93e86433"
+   },
+   {
+    "s": "bc1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vqzk5jj0",
+    "spk": "512079be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"
+   }
+  ],
+  "invalid_addr": [
+   {
+    "s": "tc1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vq5zuyut",
+    "reason": "Invalid human-readable part"
+   },
+   {
+    "s": "bc1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vqh2y7hd",
+    "reason": "Invalid checksum (Bech32 instead of Bech32m)"
+   },
+   {
+    "s": "tb1z0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vqglt7rf",
+    "reason": "Invalid checksum (Bech32 instead of Bech32m)"
+   },
+   {
+    "s": "BC1S0XLXVLHEMJA6C4DQV22UAPCTQUPFHLXM9H8Z3K2E72Q4K9HCZ7VQ54WELL",
+    "reason": "Invalid checksum (Bech32 instead of Bech32m)"
+   },
+   {
+    "s": "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kemeawh",
+    "reason": "Invalid checksum (Bech32m instead of Bech32)"
+   },
+   {
+    "s": "tb1q0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vq24jc47",
+    "reason": "Invalid checksum (Bech32m instead of Bech32)"
+   },
+   {
+    "s": "bc1p38j9r5y49hruaue7wxjce0updqjuyyx0kh56v8s25huc6995vvpql3jow4",
+    "reason": "Invalid character in checksum"
+   },
+   {
+    "s": "BC130XLXVLHEMJA6C4DQV22UAPCTQUPFHLXM9H8Z3K2E72Q4K9HCZ7VQ7ZWS8R",
+    "reason": "Invalid witness version"
+   },
+   {
+    "s": "bc1pw5dgrnzv",
+    "reason": "Invalid program length (1 byte)"
+   },
+   {
+    "s": "bc1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7v8n0nx0muaewav253zgeav",
+    "reason": "Invalid program length (41 bytes)"
+   },
+   {
+    "s": "BC1QR508D6QEJXTDG4Y5R3ZARVARYV98GJ9P",
+    "reason": "Invalid program length for witness version 0 (per BIP141)"
+   },
+   {
+    "s": "tb1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vq47Zagq",
+    "reason": "Mixed case"
+   },
+   {
+    "s": "bc1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7v07qwwzcrf",
+    "reason": "zero padding of more than 4 bits"
+   },
+   {
+    "s": "tb1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vpggkg4j",
+    "reason": "Non-zero padding in 8-to-5 conversion"
+   },
+   {
+    "s": "bc1gmk9yu",
+    "reason": "Empty data section"
+   }
+  ]
+ }
+}
