@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="592" viewBox="0 0 1280 592" role="img" aria-label="Fuzz executions per target: diff_pubkey 78.7M, diff_aead 10.8M, tx_decode 9.6M, psbt_review 5.0M, diff_hashes 4.6M, psbt_parse 3.1M, diff_argon2 3.0M, address_parse 1.8M, diff_ecdsa 799K">
+<title>Fuzz executions per target: diff_pubkey 78.7M, diff_aead 10.8M, tx_decode 9.6M, psbt_review 5.0M, diff_hashes 4.6M, psbt_parse 3.1M, diff_argon2 3.0M, address_parse 1.8M, diff_ecdsa 799K</title>
+<rect width="1280" height="592" rx="20" fill="#0F1419"/>
+<text x="48" y="68" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="600" fill="#F3EFE6" text-anchor="start">Fuzzing: 117M executions, 0 failures</text>
+<text x="48" y="102" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#9AA0A8" text-anchor="start">301 s per target. Each differential target feeds the same input to qoima and to a reference</text>
+<text x="48" y="124" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#9AA0A8" text-anchor="start">library and requires the same answer; psbt_review checks the review's own invariants. Log scale.</text>
+<path d="M516.3 142 V528" stroke="#2A3038" stroke-width="1"/>
+<text x="516.3" y="554" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9AA0A8" text-anchor="middle">1M</text>
+<path d="M803.2 142 V528" stroke="#2A3038" stroke-width="1"/>
+<text x="803.2" y="554" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9AA0A8" text-anchor="middle">10M</text>
+<path d="M1090.0 142 V528" stroke="#2A3038" stroke-width="1"/>
+<text x="1090.0" y="554" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9AA0A8" text-anchor="middle">100M</text>
+<text x="48" y="177.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="400" fill="#F3EFE6" text-anchor="start">diff_pubkey</text>
+<text x="250" y="177.0" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#9AA0A8" text-anchor="start">libsecp256k1</text>
+<path d="M430 171.0 H1090" stroke="#2A3038" stroke-width="1"/>
+<path d="M430 171.0 H1060.2" stroke="#CC9130" stroke-width="2" stroke-linecap="round"/>
+<circle cx="1060.2" cy="171.0" r="6" fill="#CC9130" stroke="#0F1419" stroke-width="2"/>
+<text x="1232" y="177.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#F3EFE6" text-anchor="end">78.7M</text>
+<text x="48" y="219.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="400" fill="#F3EFE6" text-anchor="start">diff_aead</text>
+<text x="250" y="219.0" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#9AA0A8" text-anchor="start">RustCrypto</text>
+<path d="M430 213.0 H1090" stroke="#2A3038" stroke-width="1"/>
+<path d="M430 213.0 H812.9" stroke="#CC9130" stroke-width="2" stroke-linecap="round"/>
+<circle cx="812.9" cy="213.0" r="6" fill="#CC9130" stroke="#0F1419" stroke-width="2"/>
+<text x="1232" y="219.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#F3EFE6" text-anchor="end">10.8M</text>
+<text x="48" y="261.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="400" fill="#F3EFE6" text-anchor="start">tx_decode</text>
+<text x="250" y="261.0" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#9AA0A8" text-anchor="start">rust-bitcoin</text>
+<path d="M430 255.0 H1090" stroke="#2A3038" stroke-width="1"/>
+<path d="M430 255.0 H797.9" stroke="#CC9130" stroke-width="2" stroke-linecap="round"/>
+<circle cx="797.9" cy="255.0" r="6" fill="#CC9130" stroke="#0F1419" stroke-width="2"/>
+<text x="1232" y="261.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#F3EFE6" text-anchor="end">9.6M</text>
+<text x="48" y="303.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="400" fill="#F3EFE6" text-anchor="start">psbt_review</text>
+<text x="250" y="303.0" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#9AA0A8" text-anchor="start">invariants</text>
+<path d="M430 297.0 H1090" stroke="#2A3038" stroke-width="1"/>
+<path d="M430 297.0 H715.6" stroke="#CC9130" stroke-width="2" stroke-linecap="round"/>
+<circle cx="715.6" cy="297.0" r="6" fill="#CC9130" stroke="#0F1419" stroke-width="2"/>
+<text x="1232" y="303.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#F3EFE6" text-anchor="end">5.0M</text>
+<text x="48" y="345.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="400" fill="#F3EFE6" text-anchor="start">diff_hashes</text>
+<text x="250" y="345.0" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#9AA0A8" text-anchor="start">RustCrypto</text>
+<path d="M430 339.0 H1090" stroke="#2A3038" stroke-width="1"/>
+<path d="M430 339.0 H706.3" stroke="#CC9130" stroke-width="2" stroke-linecap="round"/>
+<circle cx="706.3" cy="339.0" r="6" fill="#CC9130" stroke="#0F1419" stroke-width="2"/>
+<text x="1232" y="345.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#F3EFE6" text-anchor="end">4.6M</text>
+<text x="48" y="387.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="400" fill="#F3EFE6" text-anchor="start">psbt_parse</text>
+<text x="250" y="387.0" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#9AA0A8" text-anchor="start">rust-bitcoin</text>
+<path d="M430 381.0 H1090" stroke="#2A3038" stroke-width="1"/>
+<path d="M430 381.0 H658.5" stroke="#CC9130" stroke-width="2" stroke-linecap="round"/>
+<circle cx="658.5" cy="381.0" r="6" fill="#CC9130" stroke="#0F1419" stroke-width="2"/>
+<text x="1232" y="387.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#F3EFE6" text-anchor="end">3.1M</text>
+<text x="48" y="429.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="400" fill="#F3EFE6" text-anchor="start">diff_argon2</text>
+<text x="250" y="429.0" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#9AA0A8" text-anchor="start">RustCrypto</text>
+<path d="M430 423.0 H1090" stroke="#2A3038" stroke-width="1"/>
+<path d="M430 423.0 H652.6" stroke="#CC9130" stroke-width="2" stroke-linecap="round"/>
+<circle cx="652.6" cy="423.0" r="6" fill="#CC9130" stroke="#0F1419" stroke-width="2"/>
+<text x="1232" y="429.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#F3EFE6" text-anchor="end">3.0M</text>
+<text x="48" y="471.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="400" fill="#F3EFE6" text-anchor="start">address_parse</text>
+<text x="250" y="471.0" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#9AA0A8" text-anchor="start">rust-bitcoin</text>
+<path d="M430 465.0 H1090" stroke="#2A3038" stroke-width="1"/>
+<path d="M430 465.0 H590.1" stroke="#CC9130" stroke-width="2" stroke-linecap="round"/>
+<circle cx="590.1" cy="465.0" r="6" fill="#CC9130" stroke="#0F1419" stroke-width="2"/>
+<text x="1232" y="471.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#F3EFE6" text-anchor="end">1.8M</text>
+<text x="48" y="513.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="400" fill="#F3EFE6" text-anchor="start">diff_ecdsa</text>
+<text x="250" y="513.0" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#9AA0A8" text-anchor="start">libsecp256k1</text>
+<path d="M430 507.0 H1090" stroke="#2A3038" stroke-width="1"/>
+<path d="M430 507.0 H488.5" stroke="#CC9130" stroke-width="2" stroke-linecap="round"/>
+<circle cx="488.5" cy="507.0" r="6" fill="#CC9130" stroke="#0F1419" stroke-width="2"/>
+<text x="1232" y="513.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#F3EFE6" text-anchor="end">799K</text>
+</svg>
