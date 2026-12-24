@@ -2,6 +2,9 @@
 //! signatures verify independently (rust-bitcoin sighash, libsecp256k1,
 //! miniscript's finalizer and interpreter).
 
+mod common;
+use common::tally;
+
 use bitcoin::hashes::Hash;
 use miniscript::psbt::PsbtExt;
 use qoima_core::account::{Account, Chain, WatchOnly};
@@ -235,7 +238,9 @@ fn warnings() {
     assert_eq!(r.warnings, vec![Warning::HighFee]);
 }
 
-fn refuse(p: Psbt, w: &WatchOnly) -> Refusal {
+/// Reviews `p`, expects a refusal, and counts the case.
+fn refuse(p: Psbt, w: &WatchOnly, cases: &mut usize) -> Refusal {
+    *cases += 1;
     review::review(p, w).unwrap_err()
 }
 
@@ -243,54 +248,55 @@ fn refuse(p: Psbt, w: &WatchOnly) -> Refusal {
 fn refusals() {
     let acct = account(Network::Regtest);
     let w = acct.watch_only();
+    let mut n = 0;
     let base = || build(w, &[(100_000, Chain::Receive, 0)], &[(99_000, external())]);
 
     let mut p = base();
     p.inputs[0].non_witness_utxo = None;
-    assert_eq!(refuse(p, w), Refusal::MissingPreviousTx(0));
+    assert_eq!(refuse(p, w, &mut n), Refusal::MissingPreviousTx(0));
 
     let mut p = base();
     p.inputs[0].non_witness_utxo.as_mut().unwrap().lock_time = 1;
-    assert_eq!(refuse(p, w), Refusal::PreviousTxMismatch(0));
+    assert_eq!(refuse(p, w, &mut n), Refusal::PreviousTxMismatch(0));
 
     let mut p = base();
     p.unsigned_tx.inputs[0].previous_output.vout = 7;
-    assert_eq!(refuse(p, w), Refusal::PreviousOutputMissing(0));
+    assert_eq!(refuse(p, w, &mut n), Refusal::PreviousOutputMissing(0));
 
     let mut p = base();
     p.inputs[0].witness_utxo.as_mut().unwrap().value = 1;
-    assert_eq!(refuse(p, w), Refusal::WitnessUtxoMismatch(0));
+    assert_eq!(refuse(p, w, &mut n), Refusal::WitnessUtxoMismatch(0));
 
     let mut p = base();
     p.inputs[0].bip32_derivation.clear();
-    assert_eq!(refuse(p, w), Refusal::NotOurs(0));
+    assert_eq!(refuse(p, w, &mut n), Refusal::NotOurs(0));
 
     // Our fingerprint and path, the stranger's key.
     let mut p = base();
     p.inputs[0].bip32_derivation[0].0 =
         stranger(Network::Regtest).watch_only().public_key(Chain::Receive, 0).unwrap().serialize().to_vec();
-    assert_eq!(refuse(p, w), Refusal::NotOurs(0));
+    assert_eq!(refuse(p, w, &mut n), Refusal::NotOurs(0));
 
     // Right key, but the origin names another index.
     let mut p = base();
     p.inputs[0].bip32_derivation[0].1 = w.key_source(Chain::Receive, 1).unwrap();
-    assert_eq!(refuse(p, w), Refusal::NotOurs(0));
+    assert_eq!(refuse(p, w, &mut n), Refusal::NotOurs(0));
 
     // Coin of the stranger with the stranger's origin.
     let p = build(stranger(Network::Regtest).watch_only(), &[(100_000, Chain::Receive, 0)], &[(99_000, external())]);
-    assert_eq!(refuse(p, w), Refusal::NotOurs(0));
+    assert_eq!(refuse(p, w, &mut n), Refusal::NotOurs(0));
 
     let mut p = base();
     p.inputs[0].sighash_type = Some(0x02);
-    assert_eq!(refuse(p, w), Refusal::UnsupportedSighash(0));
+    assert_eq!(refuse(p, w, &mut n), Refusal::UnsupportedSighash(0));
 
     let mut p = base();
     p.inputs[0].witness_script = Some(vec![0x51]);
-    assert_eq!(refuse(p, w), Refusal::UnexpectedScript(0));
+    assert_eq!(refuse(p, w, &mut n), Refusal::UnexpectedScript(0));
 
     let mut p = base();
     p.inputs[0].final_script_witness = Some(vec![vec![1]]);
-    assert_eq!(refuse(p, w), Refusal::AlreadyFinalized(0));
+    assert_eq!(refuse(p, w, &mut n), Refusal::AlreadyFinalized(0));
 
     // Spending a Taproot output.
     let mut p = base();
@@ -299,54 +305,56 @@ fn refusals() {
     let txid = prev.txid();
     p.inputs[0].witness_utxo = Some(prev.outputs[1].clone());
     p.unsigned_tx.inputs[0].previous_output.txid = txid;
-    assert_eq!(refuse(p, w), Refusal::UnsupportedInputScript(0));
+    assert_eq!(refuse(p, w, &mut n), Refusal::UnsupportedInputScript(0));
 
     let mut p = base();
     p.unsigned_tx.outputs[0].script_pubkey = vec![0x51, 0x52];
-    assert_eq!(refuse(p, w), Refusal::UnsupportedOutput(0));
+    assert_eq!(refuse(p, w, &mut n), Refusal::UnsupportedOutput(0));
 
     let mut p = base();
     p.unsigned_tx.outputs[0].value = 100_001;
-    assert_eq!(refuse(p, w), Refusal::NegativeFee);
+    assert_eq!(refuse(p, w, &mut n), Refusal::NegativeFee);
 
     let mut p = base();
     p.unsigned_tx.outputs[0].value = 21_000_000 * 100_000_000 + 1;
-    assert_eq!(refuse(p, w), Refusal::AmountOutOfRange);
+    assert_eq!(refuse(p, w, &mut n), Refusal::AmountOutOfRange);
 
     let mut p = base();
     let dup = p.unsigned_tx.inputs[0].clone();
     p.unsigned_tx.inputs.push(dup);
     p.inputs.push(p.inputs[0].clone());
-    assert_eq!(refuse(p, w), Refusal::DuplicateInput);
+    assert_eq!(refuse(p, w, &mut n), Refusal::DuplicateInput);
 
     let mut p = base();
     p.unsigned_tx.outputs.clear();
     p.outputs.clear();
-    assert_eq!(refuse(p, w), Refusal::NoOutputs);
+    assert_eq!(refuse(p, w, &mut n), Refusal::NoOutputs);
+    tally("PSBT review", "refusals", n);
 }
 
 #[test]
 fn mixed_networks_are_refused() {
     let acct = account(Network::Regtest);
     let w = acct.watch_only();
+    let mut n = 0;
     let main = account(Network::Bitcoin);
     let base = || build(w, &[(100_000, Chain::Receive, 0)], &[(99_000, external())]);
 
     // An extra origin with our fingerprint on the mainnet coin type.
     let mut p = base();
     p.inputs[0].bip32_derivation.push(origin(main.watch_only(), Chain::Receive, 0));
-    assert_eq!(refuse(p, w), Refusal::MixedNetworks);
+    assert_eq!(refuse(p, w, &mut n), Refusal::MixedNetworks);
 
     let mut p = base();
     p.outputs[0].bip32_derivation.push(origin(main.watch_only(), Chain::Change, 0));
-    assert_eq!(refuse(p, w), Refusal::MixedNetworks);
+    assert_eq!(refuse(p, w, &mut n), Refusal::MixedNetworks);
 
     // A mainnet global xpub.
     let mut p = base();
     let mut ks = main.watch_only().key_source(Chain::Receive, 0).unwrap();
     ks.path.0.truncate(3);
     p.xpubs.push((main.watch_only().xpub().clone(), ks));
-    assert_eq!(refuse(p, w), Refusal::MixedNetworks);
+    assert_eq!(refuse(p, w, &mut n), Refusal::MixedNetworks);
 
     // Our own testnet xpub as global xpub is fine.
     let mut p = base();
@@ -358,7 +366,8 @@ fn mixed_networks_are_refused() {
     // A path with hardened change level is not ours.
     let mut p = base();
     p.inputs[0].bip32_derivation[0].1.path.0[3] = ChildNumber::hardened(0).unwrap();
-    assert_eq!(refuse(p, w), Refusal::NotOurs(0));
+    assert_eq!(refuse(p, w, &mut n), Refusal::NotOurs(0));
+    tally("PSBT review", "mixed_networks_are_refused", n);
 }
 
 #[test]
