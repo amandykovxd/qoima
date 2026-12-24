@@ -12,7 +12,9 @@ use qoima_crypto::HashFunction;
 /// longer local runs.
 fn cfg(cases: u32) -> ProptestConfig {
     let scale: u32 = std::env::var("QOIMA_DIFF_SCALE").ok().and_then(|v| v.parse().ok()).unwrap_or(1);
-    ProptestConfig { cases: cases * scale, ..ProptestConfig::default() }
+    // No regression files: a failure prints the minimal input, which goes
+    // into a unit test by hand.
+    ProptestConfig { cases: cases * scale, failure_persistence: None, ..ProptestConfig::default() }
 }
 
 // ---------------------------------------------------------------- hashes

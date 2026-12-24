@@ -53,7 +53,7 @@ fn sha256_nist_cavp() {
     let n = run_cavp("nist/SHA256ShortMsg.rsp", |m| sha256(m).to_vec())
         + run_cavp("nist/SHA256LongMsg.rsp", |m| sha256(m).to_vec())
         + run_monte("nist/SHA256Monte.rsp", |m| sha256(m).to_vec());
-    eprintln!("SHA-256 CAVP vectors: {n}");
+    tally("SHA-256", "NIST CAVP SHAVS byte-oriented: ShortMsg, LongMsg, Monte Carlo", n);
 }
 
 #[test]
@@ -61,7 +61,7 @@ fn sha512_nist_cavp() {
     let n = run_cavp("nist/SHA512ShortMsg.rsp", |m| sha512(m).to_vec())
         + run_cavp("nist/SHA512LongMsg.rsp", |m| sha512(m).to_vec())
         + run_monte("nist/SHA512Monte.rsp", |m| sha512(m).to_vec());
-    eprintln!("SHA-512 CAVP vectors: {n}");
+    tally("SHA-512", "NIST CAVP SHAVS byte-oriented: ShortMsg, LongMsg, Monte Carlo", n);
 }
 
 /// FIPS 180-4 example messages, also fed byte by byte to exercise buffering.
@@ -89,6 +89,7 @@ fn sha2_fips_examples_streaming() {
         hex::encode(s.finalize()),
         "e718483d0ce769644e2e42c7bc15b4638e1f98b13b2044285632a803afa973ebde0ff244877ea60a4cb0432ce577c31beb009c5c2c49aa2e4eadb217ad8cc09b"
     );
+    tally("SHA-256, SHA-512", "FIPS 180-4 examples, fed byte by byte", 3);
 }
 
 /// Reference values published with the RIPEMD-160 paper
@@ -113,6 +114,7 @@ fn ripemd160_reference() {
     }
     let million = vec![b'a'; 1_000_000];
     assert_eq!(hex::encode(ripemd160(&million)), "52783243c1697bdbe16d37f97f68f08325dc1528");
+    tally("RIPEMD-160", "Bosselaers et al. reference values", cases.len() + 1);
 }
 
 /// RFC 4231 section 4, test cases 1-7 for HMAC-SHA-256 and HMAC-SHA-512.
@@ -169,6 +171,7 @@ fn hmac_rfc4231() {
     assert_eq!(hex::encode(&hmac_sha512(&k5, d5)[..16]), "415fad6271580a531d4179bc891d87a6");
     assert!(verify::<Sha256>(&k5, d5, &h("a3b6167473100ee06e0c796c2955552b")).declassify());
     assert!(!verify::<Sha256>(&k5, d5, &h("a3b6167473100ee06e0c796c2955552c")).declassify());
+    tally("HMAC-SHA256, HMAC-SHA512", "RFC 4231 section 4, cases 1-7", 2 * cases.len() + 2);
 }
 
 fn wycheproof_mac(file: &str, f: impl Fn(&[u8], &[u8]) -> Vec<u8>) -> (usize, usize) {
@@ -203,7 +206,8 @@ fn wycheproof_mac(file: &str, f: impl Fn(&[u8], &[u8]) -> Vec<u8>) -> (usize, us
 fn hmac_wycheproof() {
     let a = wycheproof_mac("wycheproof/hmac_sha256_test.json", |k, m| hmac_sha256(k, m).to_vec());
     let b = wycheproof_mac("wycheproof/hmac_sha512_test.json", |k, m| hmac_sha512(k, m).to_vec());
-    eprintln!("Wycheproof HMAC-SHA256 valid/invalid: {a:?}, HMAC-SHA512: {b:?}");
+    tally("HMAC-SHA256", "Wycheproof hmac_sha256_test", a.0 + a.1);
+    tally("HMAC-SHA512", "Wycheproof hmac_sha512_test", b.0 + b.1);
 }
 
 #[test]
@@ -224,7 +228,7 @@ fn pbkdf2_wycheproof() {
             n += 1;
         }
     }
-    eprintln!("Wycheproof PBKDF2-HMAC-SHA512 vectors: {n}");
+    tally("PBKDF2-HMAC-SHA512", "Wycheproof pbkdf2_hmacsha512_test", n);
 }
 
 /// RFC 7693 Appendix A.
@@ -252,4 +256,5 @@ fn blake2b_rfc7693() {
     s.update(&data);
     s.finalize_into(&mut b);
     assert_eq!(a, b);
+    tally("BLAKE2b", "RFC 7693 appendix A and the BLAKE2 reference KAT", 2);
 }

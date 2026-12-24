@@ -3,6 +3,12 @@
 
 use std::path::PathBuf;
 
+/// Prints one machine-readable line per vector suite, which
+/// `tools/report` collects into the verification report.
+pub fn tally(primitive: &str, source: &str, passed: usize) {
+    eprintln!("QOIMA-TALLY|{primitive}|{source}|{passed}");
+}
+
 pub fn vectors_dir() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests").join("vectors")
 }

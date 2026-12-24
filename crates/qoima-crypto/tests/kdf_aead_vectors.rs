@@ -19,6 +19,7 @@ fn argon2id_rfc9106() {
     argon2id(&params, &[0x01; 32], &[0x02; 16], &[0x03; 8], &[0x04; 12], &mut mem, &mut tag).unwrap();
     assert_eq!(hex::encode(tag), "0d640df58d78766c08c037a34a8b53c9d01ef0452d75b65eb52520e96b01e659");
     assert!(mem.iter().all(|b| b.iter().all(|w| *w == 0)), "work area erased");
+    tally("Argon2id", "RFC 9106 section 5.3", 1);
 }
 
 #[test]
@@ -49,6 +50,7 @@ fn chacha20_block_rfc8439_a1() {
         n += 1;
     }
     assert_eq!(n, 5);
+    tally("ChaCha20 block", "RFC 8439 appendix A.1", n);
 }
 
 /// RFC 8439 Appendix A.2: ChaCha20 encryption.
@@ -61,6 +63,7 @@ fn chacha20_encrypt_rfc8439_a2() {
             .unwrap();
         assert_eq!(buf, hs(&t["Ciphertext"]), "A.2 #{}", t["n"]);
     }
+    tally("ChaCha20 encryption", "RFC 8439 appendix A.2", v["A2"].as_array().unwrap().len());
 }
 
 /// RFC 8439 Appendix A.3: Poly1305, including the reduction edge cases
@@ -81,6 +84,7 @@ fn poly1305_rfc8439_a3() {
         n += 1;
     }
     assert_eq!(n, 11);
+    tally("Poly1305", "RFC 8439 appendix A.3", n);
 }
 
 /// RFC 8439 Appendix A.4: Poly1305 key generation.
@@ -91,6 +95,7 @@ fn poly1305_keygen_rfc8439_a4() {
         let b = block(&arr(&hs(&t["The ChaCha20 Key"])), 0, &arr(&hs(&t["The nonce"])));
         assert_eq!(b[..32].to_vec(), hs(&t["Poly1305 one-time key"]));
     }
+    tally("Poly1305 key generation", "RFC 8439 appendix A.4", v["A4"].as_array().unwrap().len());
 }
 
 /// RFC 8439 Appendix A.5: AEAD decryption.
@@ -109,6 +114,7 @@ fn aead_decrypt_rfc8439_a5() {
     let tag2 = chacha20poly1305_seal(&key, &nonce, &aad, &mut again).unwrap();
     assert_eq!(again, hs(&t["Ciphertext"]));
     assert_eq!(tag2, tag);
+    tally("ChaCha20-Poly1305", "RFC 8439 appendix A.5", 1);
 }
 
 /// draft-irtf-cfrg-xchacha-03 section 2.2.1.
@@ -120,6 +126,7 @@ fn hchacha20_draft_vector() {
         hex::encode(hchacha20(&key, &nonce)),
         "82413b4227b27bfed30e42508a877d73a0f9e4d58a74a853c12ec41326d3ecdc"
     );
+    tally("HChaCha20", "draft-irtf-cfrg-xchacha-03 section 2.2.1", 1);
 }
 
 /// Runs a Wycheproof AEAD file. Nonces of the wrong size are expected to be
@@ -185,13 +192,13 @@ fn wycheproof_aead(file: &str, nonce_len: usize) -> (usize, usize) {
 #[test]
 fn chacha20poly1305_wycheproof() {
     let r = wycheproof_aead("wycheproof/chacha20_poly1305_test.json", 12);
-    eprintln!("Wycheproof ChaCha20-Poly1305 valid/invalid: {r:?}");
+    tally("ChaCha20-Poly1305", "Wycheproof chacha20_poly1305_test", r.0 + r.1);
 }
 
 #[test]
 fn xchacha20poly1305_wycheproof() {
     let r = wycheproof_aead("wycheproof/xchacha20_poly1305_test.json", 24);
-    eprintln!("Wycheproof XChaCha20-Poly1305 valid/invalid: {r:?}");
+    tally("XChaCha20-Poly1305", "Wycheproof xchacha20_poly1305_test", r.0 + r.1);
 }
 
 /// NIST CAVP HMAC_DRBG, SHA-256, no reseed: instantiate, generate twice,
@@ -209,7 +216,7 @@ fn hmac_drbg_cavp_no_reseed() {
         d.generate(&mut out, &h(add[1])).unwrap();
         assert_eq!(hex::encode(&out), r.get("ReturnedBits"), "COUNT {}", r.get("COUNT"));
     }
-    eprintln!("HMAC_DRBG no-reseed vectors: {}", recs.len());
+    tally("HMAC_DRBG (SHA-256)", "NIST CAVP DRBGVS, no reseed", recs.len());
     assert!(recs.len() >= 200);
 }
 
@@ -229,7 +236,7 @@ fn hmac_drbg_cavp_pr_false() {
         d.generate(&mut out, &h(add[1])).unwrap();
         assert_eq!(hex::encode(&out), r.get("ReturnedBits"), "COUNT {}", r.get("COUNT"));
     }
-    eprintln!("HMAC_DRBG reseed vectors: {}", recs.len());
+    tally("HMAC_DRBG (SHA-256)", "NIST CAVP DRBGVS, reseed, no prediction resistance", recs.len());
     assert!(recs.len() >= 200);
 }
 

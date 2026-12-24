@@ -72,25 +72,25 @@ fn sha512_left256(m: &[u8]) -> [u8; 32] {
 #[test]
 fn ecdsa_wycheproof_sha256_der() {
     let r = wycheproof_ecdsa("wycheproof/ecdsa_secp256k1_sha256_test.json", Encoding::Der, false, sha256_32);
-    eprintln!("Wycheproof ECDSA secp256k1 SHA-256 DER (valid, invalid, acceptable): {r:?}");
+    tally("ECDSA verify", "Wycheproof ecdsa_secp256k1_sha256_test", r.0 + r.1 + r.2);
 }
 
 #[test]
 fn ecdsa_wycheproof_sha256_bitcoin() {
     let r = wycheproof_ecdsa("wycheproof/ecdsa_secp256k1_sha256_bitcoin_test.json", Encoding::Der, true, sha256_32);
-    eprintln!("Wycheproof ECDSA secp256k1 SHA-256 Bitcoin low-S (valid, invalid, acceptable): {r:?}");
+    tally("ECDSA verify (low-S)", "Wycheproof ecdsa_secp256k1_sha256_bitcoin_test", r.0 + r.1 + r.2);
 }
 
 #[test]
 fn ecdsa_wycheproof_sha512_der() {
     let r = wycheproof_ecdsa("wycheproof/ecdsa_secp256k1_sha512_test.json", Encoding::Der, false, sha512_left256);
-    eprintln!("Wycheproof ECDSA secp256k1 SHA-512 DER (valid, invalid, acceptable): {r:?}");
+    tally("ECDSA verify", "Wycheproof ecdsa_secp256k1_sha512_test", r.0 + r.1 + r.2);
 }
 
 #[test]
 fn ecdsa_wycheproof_sha256_p1363() {
     let r = wycheproof_ecdsa("wycheproof/ecdsa_secp256k1_sha256_p1363_test.json", Encoding::P1363, false, sha256_32);
-    eprintln!("Wycheproof ECDSA secp256k1 SHA-256 P1363 (valid, invalid, acceptable): {r:?}");
+    tally("ECDSA verify (P1363)", "Wycheproof ecdsa_secp256k1_sha256_p1363_test", r.0 + r.1 + r.2);
 }
 
 /// Wycheproof ECDH (WebCrypto/JWK form): decodes the public point, rejects
@@ -135,7 +135,7 @@ fn ecdh_wycheproof_webcrypto() {
             }
         }
     }
-    eprintln!("Wycheproof ECDH secp256k1 webcrypto valid/invalid: ({valid}, {invalid})");
+    tally("Point decoding, scalar mult", "Wycheproof ecdh_secp256k1_webcrypto_test", valid + invalid);
 }
 
 /// Small private keys give the multiples of G listed in SEC 2 / widely
@@ -157,6 +157,7 @@ fn small_multiples_of_g() {
     let nm1 = h("fffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364140");
     let pk = SecretKey::from_bytes(&arr(&nm1)).unwrap().public_key();
     assert_eq!(hex::encode(pk.serialize()), "0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798");
+    tally("Scalar mult k*G", "SEC 2 generator: 1G, 2G, 3G, (n-1)G", 4);
 }
 
 #[test]
@@ -226,4 +227,5 @@ fn rfc6979_known_signatures() {
         let back = Signature::from_der(sig.to_der().as_ref()).unwrap();
         assert_eq!(back.to_compact(), sig.to_compact());
     }
+    tally("ECDSA sign (RFC 6979, low-S)", "bitcoinjs-lib 3.3.2 fixtures", cases.len());
 }
