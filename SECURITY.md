@@ -22,9 +22,12 @@ qoima has not been audited. An independent security audit is planned before
   what the software alone can defend against.
 - Constant-time behaviour has been checked statistically (dudect) on the
   development machine only. It still has to be measured on the RP2350.
-- In that check, AEAD open with a forged tag crossed |t| = 5 in both
-  sessions, while a control with identical inputs reached 4. This is not
-  settled yet; see the cryptography report.
+- In that check, AEAD open with a forged tag crossed |t| = 5 in two
+  3-minute sessions, while a control with identical inputs reached 4. After
+  an optimization barrier went into the tag comparison, two 15-minute
+  sessions (1.6 and 1.8 billion samples) stayed below 3.2, and the control
+  below 2.4. Whether the barrier removed a real difference or the early
+  readings were noise is not known; see the cryptography report.
 - The signer handles single-key native SegWit (P2WPKH, BIP-84) inputs only.
   A PSBT with any other input is refused, not partly signed.
 - BIP-39 passphrases are limited to printable ASCII, where Unicode
