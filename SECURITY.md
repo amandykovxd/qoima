@@ -7,7 +7,8 @@ Report vulnerabilities through
 Please do not open a public issue first. A useful report names the commit,
 the affected file or function, and an input that shows the problem.
 
-Fixes land on `main`. There are no releases yet.
+Fixes land on `main` and go into the next release. Before 1.0 only the latest
+release is supported.
 
 ## Audit status
 
