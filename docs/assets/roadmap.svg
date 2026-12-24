@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="280" viewBox="0 0 1280 280" role="img" aria-label="Roadmap: Cryptography core (done); Bitcoin layer, PSBT review (done); Bitcoin Core end to end (done); Vault, QR codes, simulator (in progress); RP2350 firmware (planned); Ethereum (EIP-712) (planned); Shamir backups, multisig (planned); Independent audit, 1.0 (planned)">
+<title>Roadmap: Cryptography core (done); Bitcoin layer, PSBT review (done); Bitcoin Core end to end (done); Vault, QR codes, simulator (in progress); RP2350 firmware (planned); Ethereum (EIP-712) (planned); Shamir backups, multisig (planned); Independent audit, 1.0 (planned)</title>
+<rect width="1280" height="280" rx="20" fill="#0F1419"/>
+<text x="48" y="66" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="600" fill="#F3EFE6" text-anchor="start">Roadmap</text>
+<circle cx="880" cy="58" r="8" fill="#CC9130"/><path d="M875 58 L878.5 62 L885.5 54" fill="none" stroke="#0F1419" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="896" y="64" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#9AA0A8" text-anchor="start">done</text>
+<circle cx="970" cy="58" r="8" fill="#0F1419" stroke="#CC9130" stroke-width="3"/><circle cx="970" cy="58" r="4" fill="#CC9130"/>
+<text x="986" y="64" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#9AA0A8" text-anchor="start">in progress</text>
+<circle cx="1110" cy="58" r="8" fill="#0F1419" stroke="#9AA0A8" stroke-width="2"/>
+<text x="1126" y="64" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#9AA0A8" text-anchor="start">planned</text>
+<path d="M108 152 H1172" stroke="#2A3038" stroke-width="2"/>
+<path d="M108 152 H564" stroke="#CC9130" stroke-width="3"/>
+<circle cx="108" cy="152" r="11" fill="#CC9130"/><path d="M103 152 L106.5 156 L113.5 148" fill="none" stroke="#0F1419" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="108" y="198" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#F3EFE6" text-anchor="middle">Cryptography</text>
+<text x="108" y="220" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#F3EFE6" text-anchor="middle">core</text>
+<circle cx="260" cy="152" r="11" fill="#CC9130"/><path d="M255 152 L258.5 156 L265.5 148" fill="none" stroke="#0F1419" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="260" y="198" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#F3EFE6" text-anchor="middle">Bitcoin layer,</text>
+<text x="260" y="220" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#F3EFE6" text-anchor="middle">PSBT review</text>
+<circle cx="412" cy="152" r="11" fill="#CC9130"/><path d="M407 152 L410.5 156 L417.5 148" fill="none" stroke="#0F1419" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="412" y="198" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#F3EFE6" text-anchor="middle">Bitcoin Core</text>
+<text x="412" y="220" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#F3EFE6" text-anchor="middle">end to end</text>
+<circle cx="564" cy="152" r="11" fill="#0F1419" stroke="#CC9130" stroke-width="3"/><circle cx="564" cy="152" r="4" fill="#CC9130"/>
+<text x="564" y="198" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#F3EFE6" text-anchor="middle">Vault, QR codes,</text>
+<text x="564" y="220" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#F3EFE6" text-anchor="middle">simulator</text>
+<circle cx="716" cy="152" r="11" fill="#0F1419" stroke="#9AA0A8" stroke-width="2"/>
+<text x="716" y="198" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#9AA0A8" text-anchor="middle">RP2350</text>
+<text x="716" y="220" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#9AA0A8" text-anchor="middle">firmware</text>
+<circle cx="868" cy="152" r="11" fill="#0F1419" stroke="#9AA0A8" stroke-width="2"/>
+<text x="868" y="198" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#9AA0A8" text-anchor="middle">Ethereum</text>
+<text x="868" y="220" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#9AA0A8" text-anchor="middle">(EIP-712)</text>
+<circle cx="1020" cy="152" r="11" fill="#0F1419" stroke="#9AA0A8" stroke-width="2"/>
+<text x="1020" y="198" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#9AA0A8" text-anchor="middle">Shamir backups,</text>
+<text x="1020" y="220" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#9AA0A8" text-anchor="middle">multisig</text>
+<circle cx="1172" cy="152" r="11" fill="#0F1419" stroke="#9AA0A8" stroke-width="2"/>
+<text x="1172" y="198" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#9AA0A8" text-anchor="middle">Independent</text>
+<text x="1172" y="220" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#9AA0A8" text-anchor="middle">audit, 1.0</text>
+</svg>
