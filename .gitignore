@@ -5,3 +5,4 @@
 /fuzz/coverage
 .DS_Store
 /e2e/target
+/firmware/target
