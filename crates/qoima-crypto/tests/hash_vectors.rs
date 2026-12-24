@@ -4,6 +4,7 @@ mod common;
 use common::*;
 
 use qoima_crypto::HashFunction;
+use qoima_crypto::blake2b::{Blake2b, blake2b512};
 use qoima_crypto::hmac::{hmac_sha256, hmac_sha512, verify};
 use qoima_crypto::pbkdf2::pbkdf2_hmac_sha512;
 use qoima_crypto::ripemd160::ripemd160;
@@ -224,4 +225,31 @@ fn pbkdf2_wycheproof() {
         }
     }
     eprintln!("Wycheproof PBKDF2-HMAC-SHA512 vectors: {n}");
+}
+
+/// RFC 7693 Appendix A.
+#[test]
+fn blake2b_rfc7693() {
+    assert_eq!(
+        hex::encode(blake2b512(b"abc")),
+        "ba80a53f981c4d0d6a2797b69f12f6e94c212f14685ac4b74b12bb6fdbffa2d17d87c5392aab792dc252d5de4533cc9518d38aa8dbf1925ab92386edd4009923"
+    );
+    // Empty input, from the BLAKE2 reference KAT (unkeyed, 64-byte output).
+    assert_eq!(
+        hex::encode(blake2b512(b"")),
+        "786a02f742015903c6c6fd852552d272912f4740e15847618a86e217f71f5419d25e1031afee585313896444934eb04b903a685b1448b755d56f701afe9be2ce"
+    );
+    // Short output and streaming across the block boundary.
+    let data: Vec<u8> = (0..=255u8).collect();
+    let mut a = [0u8; 20];
+    let mut s = Blake2b::new(20).unwrap();
+    for c in data.chunks(7) {
+        s.update(c);
+    }
+    s.finalize_into(&mut a);
+    let mut b = [0u8; 20];
+    let mut s = Blake2b::new(20).unwrap();
+    s.update(&data);
+    s.finalize_into(&mut b);
+    assert_eq!(a, b);
 }

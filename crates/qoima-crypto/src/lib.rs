@@ -18,10 +18,16 @@
 #[cfg(feature = "alloc")]
 extern crate alloc;
 
+pub mod aead;
+pub mod argon2;
+pub mod blake2b;
+pub mod chacha20;
 pub mod ct;
+pub mod drbg;
 pub mod hash;
 pub mod hmac;
 pub mod pbkdf2;
+pub mod poly1305;
 pub mod ripemd160;
 pub mod sha256;
 pub mod sha512;
