@@ -110,6 +110,11 @@ jobs:
           echo "$tree"
           test "$(printf '%s\n' "$tree" | grep -cv '^qoima-\(transport\|core\|crypto\) ')" -eq 0
           test "$(printf '%s\n' "$tree" | sort -u | wc -l)" -eq 3
+      - name: qoima-sim depends on qoima crates only
+        run: |
+          tree=$(cargo tree -e normal -p qoima-sim --all-features --prefix none --locked)
+          echo "$tree"
+          test "$(printf '%s\n' "$tree" | grep -cv '^qoima-\(sim\|storage\|transport\|core\|crypto\) ')" -eq 0
 
   msrv:
     runs-on: ubuntu-24.04
@@ -118,7 +123,7 @@ jobs:
         with:
           persist-credentials: false
       - run: rustup toolchain install 1.88 --profile minimal && rustup default 1.88
-      - run: cargo build -p qoima-crypto -p qoima-core -p qoima-storage -p qoima-transport --all-features --locked
+      - run: cargo build -p qoima-crypto -p qoima-core -p qoima-storage -p qoima-transport -p qoima-sim --all-features --locked
 
   fuzz-build:
     runs-on: ubuntu-24.04
