@@ -99,11 +99,16 @@ impl core::fmt::Debug for Choice {
 }
 
 /// `1` if `x == 0`, without branching.
+///
+/// Both the input and the computed bit pass through
+/// [`core::hint::black_box`], so the optimizer cannot see that the result
+/// only depends on `x == 0` and turn it into a compare-and-branch. This is
+/// best effort: `black_box` is documented as a hint, not a guarantee.
 #[inline]
 pub fn is_zero_u64(x: u64) -> Choice {
     let x = black_box(x);
     // (x | -x) has its top bit set exactly when x != 0.
-    let nonzero = (x | x.wrapping_neg()) >> 63;
+    let nonzero = black_box((x | x.wrapping_neg()) >> 63);
     Choice::from_bit((nonzero ^ 1) as u8)
 }
 
@@ -140,13 +145,16 @@ pub fn select_u32(a: u32, b: u32, choice: Choice) -> u32 {
 ///
 /// # Constant time
 /// Constant time in the contents of `a` and `b`; variable in their lengths.
+/// The accumulator passes through [`core::hint::black_box`] after every
+/// byte, so the optimizer cannot stop the loop once it has seen a
+/// difference. That is best effort, as for [`is_zero_u64`].
 pub fn eq_bytes(a: &[u8], b: &[u8]) -> Choice {
     if a.len() != b.len() {
         return Choice::FALSE;
     }
     let mut acc = 0u8;
     for (x, y) in a.iter().zip(b.iter()) {
-        acc |= x ^ y;
+        acc = black_box(acc | (x ^ y));
     }
     is_zero_u64(acc as u64)
 }
