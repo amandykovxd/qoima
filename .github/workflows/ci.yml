@@ -59,7 +59,9 @@ jobs:
           key: test-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
       - run: cargo test --workspace --locked
       - name: Longer differential run
-        run: cargo test -p qoima-crypto --test differential --locked
+        run: |
+          cargo test -p qoima-crypto --test differential --locked
+          cargo test -p qoima-core --locked
         env:
           QOIMA_DIFF_SCALE: "8"
 
@@ -74,6 +76,7 @@ jobs:
           rustup default "$RUST_VERSION"
       - run: cargo build -p qoima-crypto --target thumbv8m.main-none-eabihf --locked
       - run: cargo build -p qoima-crypto --target thumbv8m.main-none-eabihf --features alloc --locked
+      - run: cargo build -p qoima-core --target thumbv8m.main-none-eabihf --locked
 
   dependencies:
     runs-on: ubuntu-24.04
@@ -87,6 +90,12 @@ jobs:
           tree=$(cargo tree -e normal -p qoima-crypto --all-features --prefix none --locked)
           echo "$tree"
           test "$(printf '%s\n' "$tree" | wc -l)" -eq 1
+      - name: qoima-core depends on qoima-crypto only
+        run: |
+          tree=$(cargo tree -e normal -p qoima-core --all-features --prefix none --locked)
+          echo "$tree"
+          test "$(printf '%s\n' "$tree" | grep -cv '^qoima-c\(ore\|rypto\) ')" -eq 0
+          test "$(printf '%s\n' "$tree" | wc -l)" -eq 2
 
   msrv:
     runs-on: ubuntu-24.04
@@ -95,7 +104,7 @@ jobs:
         with:
           persist-credentials: false
       - run: rustup toolchain install 1.88 --profile minimal && rustup default 1.88
-      - run: cargo build -p qoima-crypto --all-features --locked
+      - run: cargo build -p qoima-crypto -p qoima-core --all-features --locked
 
   fuzz-build:
     runs-on: ubuntu-24.04
