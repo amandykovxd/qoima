@@ -1,0 +1,439 @@
+{
+ "date": "2026-12-24",
+ "commit": "38e2d08112a0",
+ "crypto_source_commit": "c25b85719261",
+ "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+ "host": "aarch64-apple-darwin",
+ "cpu": "Apple M4",
+ "suites": [
+  {
+   "suite": "src/lib.rs",
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "seconds": 0.0
+  },
+  {
+   "suite": "tests/differential.rs",
+   "passed": 16,
+   "failed": 0,
+   "ignored": 0,
+   "seconds": 6.19
+  },
+  {
+   "suite": "tests/hash_vectors.rs",
+   "passed": 8,
+   "failed": 0,
+   "ignored": 0,
+   "seconds": 0.18
+  },
+  {
+   "suite": "tests/kdf_aead_vectors.rs",
+   "passed": 13,
+   "failed": 0,
+   "ignored": 0,
+   "seconds": 0.01
+  },
+  {
+   "suite": "tests/secp256k1_vectors.rs",
+   "passed": 8,
+   "failed": 0,
+   "ignored": 0,
+   "seconds": 0.12
+  }
+ ],
+ "tallies": [
+  {
+   "primitive": "BLAKE2b",
+   "source": "RFC 7693 appendix A and the BLAKE2 reference KAT",
+   "passed": 2
+  },
+  {
+   "primitive": "HMAC-SHA256, HMAC-SHA512",
+   "source": "RFC 4231 section 4, cases 1-7",
+   "passed": 14
+  },
+  {
+   "primitive": "HMAC-SHA256",
+   "source": "Wycheproof hmac_sha256_test",
+   "passed": 174
+  },
+  {
+   "primitive": "HMAC-SHA512",
+   "source": "Wycheproof hmac_sha512_test",
+   "passed": 174
+  },
+  {
+   "primitive": "RIPEMD-160",
+   "source": "Bosselaers et al. reference values",
+   "passed": 9
+  },
+  {
+   "primitive": "SHA-256, SHA-512",
+   "source": "FIPS 180-4 examples, fed byte by byte",
+   "passed": 3
+  },
+  {
+   "primitive": "SHA-256",
+   "source": "NIST CAVP SHAVS byte-oriented: ShortMsg, LongMsg, Monte Carlo",
+   "passed": 229
+  },
+  {
+   "primitive": "SHA-512",
+   "source": "NIST CAVP SHAVS byte-oriented: ShortMsg, LongMsg, Monte Carlo",
+   "passed": 357
+  },
+  {
+   "primitive": "PBKDF2-HMAC-SHA512",
+   "source": "Wycheproof pbkdf2_hmacsha512_test",
+   "passed": 58
+  },
+  {
+   "primitive": "ChaCha20-Poly1305",
+   "source": "RFC 8439 appendix A.5",
+   "passed": 1
+  },
+  {
+   "primitive": "ChaCha20 block",
+   "source": "RFC 8439 appendix A.1",
+   "passed": 5
+  },
+  {
+   "primitive": "Argon2id",
+   "source": "RFC 9106 section 5.3",
+   "passed": 1
+  },
+  {
+   "primitive": "ChaCha20 encryption",
+   "source": "RFC 8439 appendix A.2",
+   "passed": 3
+  },
+  {
+   "primitive": "HChaCha20",
+   "source": "draft-irtf-cfrg-xchacha-03 section 2.2.1",
+   "passed": 1
+  },
+  {
+   "primitive": "ChaCha20-Poly1305",
+   "source": "Wycheproof chacha20_poly1305_test",
+   "passed": 325
+  },
+  {
+   "primitive": "Poly1305 key generation",
+   "source": "RFC 8439 appendix A.4",
+   "passed": 3
+  },
+  {
+   "primitive": "Poly1305",
+   "source": "RFC 8439 appendix A.3",
+   "passed": 11
+  },
+  {
+   "primitive": "XChaCha20-Poly1305",
+   "source": "Wycheproof xchacha20_poly1305_test",
+   "passed": 315
+  },
+  {
+   "primitive": "HMAC_DRBG (SHA-256)",
+   "source": "NIST CAVP DRBGVS, no reseed",
+   "passed": 240
+  },
+  {
+   "primitive": "HMAC_DRBG (SHA-256)",
+   "source": "NIST CAVP DRBGVS, reseed, no prediction resistance",
+   "passed": 240
+  },
+  {
+   "primitive": "ECDSA verify (low-S)",
+   "source": "Wycheproof ecdsa_secp256k1_sha256_bitcoin_test",
+   "passed": 464
+  },
+  {
+   "primitive": "ECDSA verify",
+   "source": "Wycheproof ecdsa_secp256k1_sha256_test",
+   "passed": 476
+  },
+  {
+   "primitive": "Point decoding, scalar mult",
+   "source": "Wycheproof ecdh_secp256k1_webcrypto_test",
+   "passed": 496
+  },
+  {
+   "primitive": "ECDSA sign (RFC 6979, low-S)",
+   "source": "bitcoinjs-lib 3.3.2 fixtures",
+   "passed": 7
+  },
+  {
+   "primitive": "Scalar mult k*G",
+   "source": "SEC 2 generator: 1G, 2G, 3G, (n-1)G",
+   "passed": 4
+  },
+  {
+   "primitive": "ECDSA verify (P1363)",
+   "source": "Wycheproof ecdsa_secp256k1_sha256_p1363_test",
+   "passed": 252
+  },
+  {
+   "primitive": "ECDSA verify",
+   "source": "Wycheproof ecdsa_secp256k1_sha512_test",
+   "passed": 546
+  }
+ ],
+ "wycheproof": {
+  "chacha20_poly1305_test": {
+   "valid": 256,
+   "invalid": 69,
+   "acceptable": 0
+  },
+  "ecdh_secp256k1_webcrypto_test": {
+   "valid": 473,
+   "invalid": 23,
+   "acceptable": 0
+  },
+  "ecdsa_secp256k1_sha256_bitcoin_test": {
+   "valid": 162,
+   "invalid": 302,
+   "acceptable": 0
+  },
+  "ecdsa_secp256k1_sha256_p1363_test": {
+   "valid": 167,
+   "invalid": 85,
+   "acceptable": 0
+  },
+  "ecdsa_secp256k1_sha256_test": {
+   "valid": 168,
+   "invalid": 308,
+   "acceptable": 0
+  },
+  "ecdsa_secp256k1_sha512_test": {
+   "valid": 237,
+   "invalid": 309,
+   "acceptable": 0
+  },
+  "hmac_sha256_test": {
+   "valid": 66,
+   "invalid": 108,
+   "acceptable": 0
+  },
+  "hmac_sha512_test": {
+   "valid": 66,
+   "invalid": 108,
+   "acceptable": 0
+  },
+  "pbkdf2_hmacsha512_test": {
+   "valid": 58,
+   "invalid": 0,
+   "acceptable": 0
+  },
+  "xchacha20_poly1305_test": {
+   "valid": 246,
+   "invalid": 69,
+   "acceptable": 0
+  }
+ },
+ "diff_scale": 40,
+ "diff_seconds": 6.19,
+ "properties": [
+  {
+   "name": "sha256_matches",
+   "cases": 20480,
+   "oracle": "sha2"
+  },
+  {
+   "name": "sha512_matches",
+   "cases": 20480,
+   "oracle": "sha2"
+  },
+  {
+   "name": "ripemd160_matches",
+   "cases": 20480,
+   "oracle": "ripemd"
+  },
+  {
+   "name": "blake2b_matches",
+   "cases": 20480,
+   "oracle": "blake2"
+  },
+  {
+   "name": "hmac_matches",
+   "cases": 20480,
+   "oracle": "hmac + sha2"
+  },
+  {
+   "name": "pbkdf2_matches",
+   "cases": 2560,
+   "oracle": "pbkdf2"
+  },
+  {
+   "name": "argon2id_matches",
+   "cases": 2560,
+   "oracle": "argon2"
+  },
+  {
+   "name": "chacha20poly1305_matches",
+   "cases": 10240,
+   "oracle": "chacha20poly1305"
+  },
+  {
+   "name": "xchacha20poly1305_matches",
+   "cases": 10240,
+   "oracle": "chacha20poly1305"
+  },
+  {
+   "name": "secret_key_validity_and_pubkey_match",
+   "cases": 10240,
+   "oracle": "secp256k1 (libsecp256k1)"
+  },
+  {
+   "name": "ecdsa_sign_matches",
+   "cases": 10240,
+   "oracle": "secp256k1 (libsecp256k1)"
+  },
+  {
+   "name": "ecdsa_verify_agrees",
+   "cases": 10240,
+   "oracle": "secp256k1 (libsecp256k1)"
+  },
+  {
+   "name": "pubkey_parse_agrees",
+   "cases": 10240,
+   "oracle": "secp256k1 (libsecp256k1)"
+  },
+  {
+   "name": "decompress_matches",
+   "cases": 10240,
+   "oracle": "secp256k1 (libsecp256k1)"
+  },
+  {
+   "name": "tweaks_match",
+   "cases": 10240,
+   "oracle": "secp256k1 (libsecp256k1)"
+  },
+  {
+   "name": "ecdh_matches",
+   "cases": 10240,
+   "oracle": "secp256k1 (libsecp256k1)"
+  }
+ ],
+ "oracles": {
+  "argon2": "0.6.0",
+  "blake2": "0.11.0",
+  "chacha20poly1305": "0.11.0",
+  "hmac": "0.13.0",
+  "pbkdf2": "0.13.0",
+  "ripemd": "0.2.0",
+  "secp256k1": "0.33.1",
+  "secp256k1-sys": "0.14.1",
+  "sha2": "0.11.3"
+ },
+ "runtime_dependencies": [],
+ "fuzz": [
+  {
+   "target": "diff_aead",
+   "runs": 10809284,
+   "seconds": 301,
+   "coverage": 762,
+   "features": 1999,
+   "corpus": 89,
+   "crashes": 0,
+   "seed_files": 89
+  },
+  {
+   "target": "diff_argon2",
+   "runs": 2984958,
+   "seconds": 301,
+   "coverage": 466,
+   "features": 923,
+   "corpus": 40,
+   "crashes": 0,
+   "seed_files": 51
+  },
+  {
+   "target": "diff_ecdsa",
+   "runs": 799480,
+   "seconds": 301,
+   "coverage": 362,
+   "features": 414,
+   "corpus": 38,
+   "crashes": 0,
+   "seed_files": 12
+  },
+  {
+   "target": "diff_hashes",
+   "runs": 4596197,
+   "seconds": 301,
+   "coverage": 791,
+   "features": 2313,
+   "corpus": 75,
+   "crashes": 0,
+   "seed_files": 81
+  },
+  {
+   "target": "diff_pubkey",
+   "runs": 78741756,
+   "seconds": 301,
+   "coverage": 84,
+   "features": 98,
+   "corpus": 10,
+   "crashes": 0,
+   "seed_files": 10
+  }
+ ],
+ "ct": [
+  {
+   "bench": "scalar_mul_fixed_vs_random",
+   "run": 1,
+   "samples": 1043000,
+   "max_t": 1.64556,
+   "max_tau": 0.00161,
+   "peak_t": 3.62824,
+   "updates": 152
+  },
+  {
+   "bench": "ecdsa_sign_fixed_vs_random",
+   "run": 1,
+   "samples": 361000,
+   "max_t": -2.07445,
+   "max_tau": -0.00345,
+   "peak_t": 3.15874,
+   "updates": 477
+  },
+  {
+   "bench": "tag_compare_equal_vs_first_byte",
+   "run": 1,
+   "samples": 391863000,
+   "max_t": 0.98209,
+   "max_tau": 5e-05,
+   "peak_t": 2.32213,
+   "updates": 2545
+  },
+  {
+   "bench": "aead_open_forged_first_vs_last_byte",
+   "run": 1,
+   "samples": 412851000,
+   "max_t": -5.36016,
+   "max_tau": -0.00026,
+   "peak_t": 5.67081,
+   "updates": 10351
+  },
+  {
+   "bench": "aead_open_forged_first_vs_last_byte",
+   "run": 2,
+   "samples": 335011000,
+   "max_t": -3.19345,
+   "max_tau": -0.00017,
+   "peak_t": 5.32685,
+   "updates": 8376
+  },
+  {
+   "bench": "aead_open_control_identical_classes",
+   "run": 2,
+   "samples": 299052000,
+   "max_t": 2.82565,
+   "max_tau": 0.00016,
+   "peak_t": 3.99573,
+   "updates": 10152
+  }
+ ],
+ "ct_seconds": 180
+}

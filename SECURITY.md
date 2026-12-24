@@ -22,5 +22,8 @@ qoima has not been audited. An independent security audit is planned before
   what the software alone can defend against.
 - Constant-time behaviour has been checked statistically (dudect) on the
   development machine only. It still has to be measured on the RP2350.
+- In that check, AEAD open with a forged tag crossed |t| = 5 in both
+  sessions, while a control with identical inputs reached 4. This is not
+  settled yet; see the cryptography report.
 - Zeroization covers the buffers the code owns. Copies the compiler makes in
   registers or on the stack are not erased.
