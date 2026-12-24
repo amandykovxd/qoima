@@ -4,7 +4,9 @@ All notable changes are listed here. The project follows
 [Semantic Versioning](https://semver.org/); before 1.0 any release may
 change formats and APIs.
 
-## Unreleased
+## [Unreleased]
+
+## [0.1.0] - 2026-12-24
 
 ### Added
 
@@ -26,3 +28,6 @@ change formats and APIs.
   libsecp256k1, RustCrypto, rust-bitcoin, the `ur` crate, `qrcode` and
   `rqrr`, fuzz targets, timing checks, and an end-to-end test against
   Bitcoin Core on regtest. Reports in `docs/reports/`.
+
+[Unreleased]: https://github.com/qoima-wallet/qoima/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/qoima-wallet/qoima/releases/tag/v0.1.0
