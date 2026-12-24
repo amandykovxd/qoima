@@ -195,7 +195,7 @@ def render(args):
     rows = [[name, E2E_TESTS[name], "passed"] for name in e["tests"]]
     parts.append(table(["Test", "What it checks", "Result"], rows))
     parts.append(table(["Signed transaction", "Value"], [
-        ["Node", f"{e['node']} (downloaded by corepc-node {e['corepc_node']}, checked against SHA256SUMS)"],
+        ["Node", f"{e['node']} (official release binary, checked against its SHA256SUMS)"],
         ["Inputs signed by qoima / outputs", f"{s['inputs']} / {s['outputs']}"],
         ["Fee shown by qoima, equal to Core's", f"{fmt_int(int(s['fee']))} sat"],
         ["Size estimated before signing / actual", f"{s['vsize_estimate']} / {s['vsize']} vB"],

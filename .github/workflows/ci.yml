@@ -193,4 +193,7 @@ jobs:
       - run: cargo fmt --manifest-path e2e/Cargo.toml --check
       - run: cargo clippy --manifest-path e2e/Cargo.toml --all-targets --locked -- -D warnings
       - name: Bitcoin Core 30.2 on regtest
-        run: cargo test --manifest-path e2e/Cargo.toml --locked -- --nocapture
+        run: |
+          BITCOIND_EXE=$(sh e2e/fetch-bitcoind.sh e2e/target/bitcoind)
+          export BITCOIND_EXE
+          cargo test --manifest-path e2e/Cargo.toml --locked -- --nocapture
