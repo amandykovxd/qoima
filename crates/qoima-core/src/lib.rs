@@ -5,8 +5,10 @@
 //!
 //! * [`bip39`]: mnemonic sentences and seeds (BIP-39).
 //! * [`bip32`]: hierarchical deterministic keys (BIP-32).
-//! * [`base58`], [`bech32`]: the text encodings of keys and addresses
-//!   (BIP-173, BIP-350).
+//! * [`account`]: single-signature native SegWit accounts (BIP-84) and
+//!   their output descriptors (BIP-380, BIP-381, BIP-389, BIP-404).
+//! * [`base58`], [`bech32`], [`address`], [`script`]: encodings and
+//!   addresses (BIP-173, BIP-350).
 //! * [`network`]: mainnet and the test networks.
 //!
 //! The crate is `no_std` with `alloc`, so the same code runs in the
@@ -17,12 +19,16 @@
 
 extern crate alloc;
 
+pub mod account;
+pub mod address;
 pub mod base58;
 pub mod bech32;
 pub mod bip32;
 pub mod bip39;
+pub mod descriptor;
 pub mod hex;
 pub mod network;
+pub mod script;
 pub mod secret;
 pub mod wordlist;
 
